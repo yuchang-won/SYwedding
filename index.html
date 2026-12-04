@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Flight YS0314 탑승권</title>
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0c3428">
@@ -39,22 +39,29 @@ body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#17543f 0%,#0f3d30 4
 .route .big{font-size:clamp(56px,17vw,76px)}
 .route p{margin:2px 0 0;font-size:13px;color:var(--sub)}
 .route .r{text-align:right}
+.ddp{display:flex;align-items:center;justify-content:center;gap:10px;margin:-6px 0 16px;padding:9px 14px;border-radius:999px;background:var(--field);color:#f3e7cc;font-size:13px;box-shadow:inset 0 0 0 1px rgba(194,163,107,.6)}
+.ddp b{font:900 26px/1 "Big Shoulders Display",sans-serif;color:var(--gold);letter-spacing:.02em}
+.ddp span{white-space:nowrap}
 .plane{width:52px;color:var(--sky)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;border-top:1px dashed var(--line);padding-top:16px}
 .grid small{display:block;font-size:11px;color:var(--sub)}
 .grid strong{font-size:15px;white-space:nowrap}
-.key{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.35fr;margin-top:4px;border-radius:12px;background:var(--field);color:#f3e7cc;box-shadow:inset 0 0 0 1px rgba(194,163,107,.6);overflow:hidden}
+.key{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.15fr);margin-top:4px;border-radius:12px;background:var(--field);color:#f3e7cc;box-shadow:inset 0 0 0 1px rgba(194,163,107,.6);overflow:hidden}
 .key>div{padding:12px 8px 11px 12px;position:relative}
 .key>div+div::before{content:"";position:absolute;left:0;top:12px;bottom:12px;border-left:1px dashed rgba(194,163,107,.55)}
 .key small{color:var(--gold);font-size:10.5px;letter-spacing:.02em;white-space:nowrap}
-.key strong{display:block;font:900 30px/1 "Big Shoulders Display",sans-serif;color:#fbf3dc;margin:5px 0 4px}
-.key strong.gate{font:700 17px/1.15 "IBM Plex Sans KR";white-space:normal;word-break:keep-all;margin:7px 0 5px;color:var(--gold)}
-.key em{display:block;font-style:normal;font-size:11px;color:rgba(243,231,204,.72);white-space:nowrap}
-@media(max-width:360px){.key>div{padding-left:9px}.key small{font-size:9.5px}.key strong{font-size:25px}.key strong.gate{font-size:14px}}
+.key strong{display:block;font:900 28px/1 "Big Shoulders Display",sans-serif;color:#fbf3dc;margin:6px 0 2px;white-space:nowrap}
+.key strong span{font:700 13px "IBM Plex Sans KR";margin-left:1px;vertical-align:3px}
+.key strong.gate{font:700 17px/1.15 "IBM Plex Sans KR";white-space:normal;word-break:keep-all;margin:9px 0 2px;color:var(--gold)}
+.key>div{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:360px){.key>div{padding-left:9px}.key small{font-size:9.5px}.key strong{font-size:23px}.key strong span{font-size:11px}.key strong.gate{font-size:14px}}
 .pax{grid-column:1/-1}
 .pax .pname{display:block;font:700 22px/1.3 "IBM Plex Sans KR";color:var(--ink);border-bottom:2px solid var(--line);padding:6px 0 8px;overflow-wrap:anywhere}
-.rname{width:100%;min-height:44px;font:16px "IBM Plex Sans KR";border-radius:10px;border:1.5px solid var(--line);background:var(--ticket);color:var(--ink);padding:0 12px;margin-bottom:12px}
+.rwho{display:block;margin:-4px 0 6px;font-size:13px;color:var(--sub)}.rwho small{font-size:12px;margin-left:4px;opacity:.8}
+.rname{width:100%;min-height:44px;font:16px "IBM Plex Sans KR";border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:0 12px;margin-bottom:12px}
 .rname:focus{outline:3px solid var(--sky);outline-offset:1px}
+#sendRsvp:disabled{opacity:.5}
+.result.ok{background:#eef3ee;box-shadow:inset 0 0 0 1px rgba(15,61,48,.25);color:var(--field);font-weight:500}
 .perf{position:relative;height:0;border-top:2px dashed var(--line);margin:0 18px}
 .perf::before,.perf::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--field)}
 .perf::before{left:-32px}.perf::after{right:-32px}
@@ -102,8 +109,11 @@ dl{margin:0}dt{font-weight:700;margin-top:14px;font-size:14px}dd{margin:2px 0 0;
 summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .note{color:rgba(243,231,204,.75);font-size:12px;text-align:center;margin-top:24px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--field);color:#f3e7cc;z-index:20;padding:10px 18px;border-radius:12px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
-@media(prefers-reduced-motion:reduce){#sky{display:none}}
+.mapbox{position:relative;height:240px;border-radius:14px;overflow:hidden;background:#e9e4d6;box-shadow:inset 0 0 0 1px rgba(194,163,107,.5);margin-bottom:12px}
+.mapbox span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--sub)}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.maplinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.maplinks .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 8px;font-size:13px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.stub,.torn .checkin{transition:none;animation:none}}
 /* ── 탑승 수속 인트로 ── */
@@ -120,8 +130,7 @@ body.lock{overflow:hidden}
 .photo.on .bgp{filter:none;transform:scale(1)}
 .photo .sl-in::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(8,36,27,.88));z-index:0}
 /* 안내 방송 장면: 선명 → 흐릿 + 문구 */
-.ann .bgp{filter:none}
-.ann.on .bgp{filter:blur(16px) brightness(.55) saturate(.8);transform:scale(1.1)}
+.ann .bgp{filter:blur(16px) brightness(.55) saturate(.8);transform:scale(1.1)}
 .ann .sl-in{justify-content:center;text-align:center;padding:0 30px}
 .sl-in>*{position:relative;z-index:1}
 .ann .ic{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--gold)}
@@ -159,9 +168,165 @@ body.boarded .ticket::after{animation:scan 1.6s ease-in-out .9s 1}
 body.boarded .okstamp{animation:stamp .35s ease-out 2.5s forwards}
 @keyframes stamp{to{opacity:.9;transform:translateX(-50%) rotate(-12deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){.track,.bgp,.reveal>*{transition:none!important}.hint{animation:none}body.boarded .ticket,body.boarded .ticket::after{animation:none}body.boarded .okstamp{animation:none;opacity:.9;transform:translateX(-50%) rotate(-12deg)}}
+/* ── 명예의 전당 + 축하 ── */
+[hidden]{display:none!important}
+.fame{margin-top:16px;padding:16px;border-radius:16px;background:linear-gradient(160deg,#0f3d30,#0a2c22);color:#f3e7cc;box-shadow:inset 0 0 0 1px rgba(194,163,107,.6)}
+.fame-head{display:flex;justify-content:space-between;align-items:baseline;font:900 18px "Big Shoulders Display",sans-serif;letter-spacing:.08em;color:var(--gold)}
+.fame-head b{font:900 30px/1 "Big Shoulders Display";color:#fbf3dc}
+.fame-sub{margin:4px 0 12px;font-size:13px;color:rgba(243,231,204,.75)}
+.fame-form{background:rgba(243,231,204,.08);border-radius:12px;padding:12px;margin-bottom:12px}
+.fame-form p{margin:0 0 8px;font-size:14px;font-weight:700;color:#f1c75b}
+.fame-form div{display:flex;gap:8px}
+.fame-form input{flex:1;min-height:44px;font:16px "IBM Plex Sans KR";border-radius:10px;border:1px solid rgba(194,163,107,.6);background:#fbf8f1;color:var(--ink);padding:0 12px}
+.fame-form .btn{background:var(--gold);color:#0a2c22;font-weight:700}
+.fame-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fame-list li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(243,231,204,.1);font-size:14px;box-shadow:inset 0 0 0 1px rgba(194,163,107,.35)}
+.fame-list li i{font-style:normal;font:900 13px "Big Shoulders Display";color:var(--gold)}
+.fame-list li.me{background:var(--gold);color:#0a2c22;font-weight:700;animation:glow 1.2s ease-in-out 3}
+.fame-list li.me i{color:#0a2c22}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(241,199,91,.45)}}
+.fame-empty{margin:0;font-size:13px;color:rgba(243,231,204,.7)}
+.party{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(24,88,68,.94),rgba(4,16,12,.98));animation:shake .5s ease-out .05s}
+.party canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.party .flash{position:absolute;inset:0;background:radial-gradient(circle,#fff,#f1c75b 40%,transparent 75%);opacity:0;pointer-events:none;animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+@keyframes shake{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
+.party-card{position:relative;width:min(92vw,400px);max-height:100%;overflow:visible;padding:12px 0;text-align:center;color:#fbf3dc;animation:boom .9s cubic-bezier(.2,1.8,.4,1)}
+.rays{position:absolute;left:50%;top:42px;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(241,199,91,.22) 0 9deg,transparent 9deg 22deg);
+  -webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.party-card>*{position:relative}
+.party-card>.rays{position:absolute}
+.party-card .trophy{display:block;font-size:72px;line-height:1;filter:drop-shadow(0 0 22px rgba(241,199,91,.8));animation:spinY 1.4s ease-out,bob 2.4s ease-in-out 1.4s infinite}
+@keyframes spinY{from{transform:rotateY(1080deg) scale(.3)}}
+@keyframes bob{50%{transform:translateY(-8px) scale(1.04)}}
+.pf{display:flex;justify-content:center;gap:.32em;margin-top:8px;font:900 24px "Big Shoulders Display",sans-serif;color:#f1c75b;text-shadow:0 0 12px rgba(241,199,91,.7)}
+.pf i{font-style:normal;display:inline-block;animation:pop .5s cubic-bezier(.2,2,.4,1) backwards}
+@keyframes pop{from{transform:translateY(20px) scale(0);opacity:0}}
+.party-card strong{display:block;font:900 clamp(88px,27vw,130px)/.9 "Big Shoulders Display",sans-serif;
+  background:linear-gradient(100deg,#b8955a 20%,#fff6d6 40%,#f1c75b 50%,#fff 55%,#b8955a 75%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(241,199,91,.55));animation:shine 2.2s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.party-card #partyMsg{margin:10px 0 0;font:700 20px "IBM Plex Sans KR";text-wrap:balance;padding:0 16px}
+.ask{margin:18px auto 0;padding:16px;border-radius:18px;background:rgba(251,248,241,.1);box-shadow:inset 0 0 0 1px rgba(241,199,91,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ask .q{margin:0 0 10px;font:700 18px "IBM Plex Sans KR";color:#fff6d6}
+.ask label{display:block;margin:0 0 4px;font-size:12px;color:rgba(243,231,204,.75);text-align:left}
+.ask input{width:100%;min-height:46px;font:16px "IBM Plex Sans KR";border-radius:12px;border:1px solid rgba(241,199,91,.7);background:#fbf8f1;color:var(--ink);padding:0 12px}
+.ask-btns{display:flex;gap:8px;margin-top:10px}
+.ask-btns .btn{flex:1;min-height:50px;font-size:16px;border-radius:14px}
+#askYes{background:linear-gradient(135deg,#fff0bf,#f1c75b 45%,#c2a36b);color:#0a2c22;font-weight:700;box-shadow:0 6px 18px rgba(241,199,91,.4)}
+#askNo{background:transparent;color:#f3e7cc;box-shadow:inset 0 0 0 1.5px rgba(243,231,204,.5)}
+#partyClose{margin-top:16px;min-height:48px;padding:0 28px;border-radius:24px;background:transparent;color:#f3e7cc;box-shadow:inset 0 0 0 1.5px rgba(243,231,204,.5)}
+@keyframes boom{from{transform:scale(.2);opacity:0}}
+@media(max-height:700px){.party-card .trophy{font-size:56px}.party-card strong{font-size:84px}.party-card #partyMsg{font-size:17px;margin-top:6px}.ask{margin-top:12px;padding:12px}.ask .q{font-size:16px;margin-bottom:8px}.ask-btns .btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.party,.party .flash,.rays,.party-card,.party-card .trophy,.pf i,.party-card strong,.fame-list li.me{animation:none}}
+/* ── TAKE OFF 3.14 게임 ── */
+.brake .k b{color:var(--field)}
+.bscene{position:relative;height:210px;border-radius:14px;overflow:hidden;background:#0f3d30;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.bscene:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bscene canvas{position:absolute;inset:0;width:100%;height:100%}
+.btime{position:absolute;top:10px;left:14px;font:900 46px/1 "Big Shoulders Display",sans-serif;color:#f3e7cc;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.btime.hit{color:#f1c75b}
+.bmsg{position:absolute;left:0;right:0;top:34%;text-align:center;font:700 20px "IBM Plex Sans KR";color:#f3e7cc;text-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none;white-space:pre-line}
+.bmsg.big{font:900 64px/1 "Big Shoulders Display",sans-serif;top:24%}
+.bbtn{width:100%;min-height:58px;margin-top:12px;font-size:18px;border-radius:14px;background:#c2a36b;color:#0a2c22;font-weight:700}
+.bbtn:active{transform:scale(.97)}
+.bbtn.wait{background:#7b8079}
+.bbtn.again{background:var(--field);color:#f3e7cc}
+.bres{margin-top:12px;padding:14px 16px;border-radius:14px;background:#f6efdd;text-align:center;box-shadow:inset 0 0 0 1px rgba(194,163,107,.5)}
+.bres strong{display:block;font:700 19px/1.4 "IBM Plex Sans KR";color:var(--field);text-wrap:balance;word-break:keep-all}
+.bres p{margin:6px 0 0;font-size:14px}
+.bres .bwd{font-weight:700;color:#d4607f}
+.coupon{margin-top:14px;padding:18px 18px 14px;border-radius:16px;text-align:center;position:relative;background:#fff6f8;box-shadow:inset 0 0 0 2px #f7bccc,0 10px 22px rgba(0,0,0,.18);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.coupon::before,.coupon::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--ticket)}
+.coupon::before{left:-11px}.coupon::after{right:-11px}
+.cp-top{display:flex;justify-content:space-between;font:900 13px "Big Shoulders Display";letter-spacing:.08em;color:#d4607f}
+.coupon strong{display:block;font:700 26px "IBM Plex Sans KR";color:#d4607f;margin:8px 0 2px}
+.cp-name{font:700 18px "IBM Plex Sans KR";color:var(--ink);margin:0 0 8px!important}
+.coupon p{margin:0;font-size:14px;line-height:1.7;color:var(--ink)}
+.coupon p b{color:var(--field)}
+.cp-foot{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1.5px dashed #f7bccc;font:700 13px "Big Shoulders Display";letter-spacing:.06em;color:#a08890}
+.pb-note.cn{background:rgba(212,96,127,.08);color:#b8506d!important}
+.coupon.pb{background:#f6efdd;box-shadow:inset 0 0 0 2px #c2a36b,0 10px 22px rgba(0,0,0,.18);animation-delay:.15s;animation-fill-mode:backwards}
+.coupon.pb .cp-top,.coupon.pb strong{color:var(--field)}
+.coupon.pb .cp-foot{border-top-color:#c2a36b;color:#8a7d5c}
+.pb-note{margin-top:10px!important;padding:8px 10px;border-radius:10px;background:rgba(15,61,48,.07);font-size:13px!important;color:var(--field)!important;font-weight:500}
+@media(prefers-reduced-motion:reduce){.coupon{animation:none}}
+/* ── 갤러리 + 인스타 스타일 확대 보기 ── */
+.win figure{position:relative;overflow:hidden;cursor:zoom-in;padding:0}
+.win figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.win figure span{position:relative}
+.win figure:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ig{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:igfade .25s ease-out}
+@keyframes igfade{from{opacity:0}}
+.ig-card{width:min(100%,430px);max-height:100%;display:flex;flex-direction:column;background:#fff;color:#111;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:igpop .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes igpop{from{transform:scale(.92);opacity:0}}
+.ig-head{display:flex;align-items:center;gap:10px;padding:10px 12px;font:14px/1.3 -apple-system,BlinkMacSystemFont,"IBM Plex Sans KR",sans-serif}
+.ig-av{width:34px;height:34px;border-radius:50%;padding:2px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);flex:none}
+.ig-av i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#0f3d30;border:2px solid #fff;color:#f1c75b;font:900 11px "Big Shoulders Display",sans-serif;font-style:normal}
+.ig-head div{flex:1;min-width:0}
+.ig-head b{display:block;font-weight:600}
+.ig-head small{color:#737373;font-size:12px}
+.ig-x{width:40px;height:40px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#111;border-radius:50%}
+.ig-x:focus-visible,.ig-act button:focus-visible{outline:2px solid #0095f6}
+.ig-media{position:relative;background:#000}
+.ig-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ig-track::-webkit-scrollbar{display:none}
+.ig-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:4/5;max-height:62vh;position:relative;display:grid;place-items:center;color:rgba(255,255,255,.75);font-size:14px;user-select:none;-webkit-user-select:none}
+.ig-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ig-slide span{position:relative}
+.ig-cnt{position:absolute;top:10px;right:10px;padding:3px 9px;border-radius:12px;background:rgba(0,0,0,.6);color:#fff;font:12px -apple-system,"IBM Plex Sans KR",sans-serif;pointer-events:none}
+.ig-arw{position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ig-arw.l{left:8px}.ig-arw.r{right:8px}
+.ig-arw[disabled]{opacity:0;pointer-events:none}
+.ig-big{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.ig-big.go{animation:bigheart .9s ease-out}
+@keyframes bigheart{0%{opacity:0;transform:scale(.2)}15%{opacity:1;transform:scale(1.15)}30%{transform:scale(.95)}45%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1)}}
+.ig-dots{display:flex;justify-content:center;gap:4px;padding:10px 0 0}
+.ig-dots i{width:6px;height:6px;border-radius:50%;background:#c7c7c7;transition:.2s}
+.ig-dots i.on{background:#0095f6}
+.ig-act{display:flex;align-items:center;gap:4px;padding:2px 6px 0;margin-top:-18px}
+.ig-act button{width:42px;height:42px;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%;color:#111}
+.ig-act svg{width:25px;height:25px}
+.ig-act .sp{flex:1}
+.ig-like.on svg{fill:#ff3040;stroke:#ff3040;animation:likepop .35s}
+@keyframes likepop{50%{transform:scale(1.25)}}
+.ig-body{padding:2px 14px 14px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"IBM Plex Sans KR",sans-serif;overflow-y:auto}
+.ig-likes{font-weight:600;margin:0 0 4px}
+.ig-cap{margin:0;word-break:keep-all}
+.ig-cap b{font-weight:600;margin-right:6px}
+.ig-cap a,.ig-tag{color:#00376b;white-space:nowrap}
+.ig-date{margin:6px 0 0;color:#737373;font-size:11px;letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){.ig,.ig-card,.ig-big.go,.ig-like.on svg{animation:none}}
+/* 화면 확대(핀치·더블탭) 막기 */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.win figure .play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;padding:10px;border-radius:50%;background:rgba(0,0,0,.45);pointer-events:none}
+.win figure .cbadge{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);padding:2px 9px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font:600 12px "IBM Plex Sans KR";font-style:normal;white-space:nowrap}
+.ig-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.ig-mute{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;cursor:pointer}
+.ig-slide{max-height:50vh}
+.ig-body{max-height:38vh}
+.cmt-list{list-style:none;margin:6px 0 0;padding:0}
+.cmt-list li{margin:3px 0;word-break:keep-all;overflow-wrap:anywhere}
+.cmt-list b{font-weight:600;margin-right:6px}
+.cmt-list small{margin-left:6px;color:#8e8e8e;font-size:11px}
+.cmt-more{border:0;background:none;padding:4px 0;color:#737373;font:14px -apple-system,"IBM Plex Sans KR",sans-serif;cursor:pointer}
+.cmt-form{border-top:1px solid #efefef;padding:8px 12px 10px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 8px;align-items:center;font:14px -apple-system,"IBM Plex Sans KR",sans-serif}
+.cmt-form .ig-av{width:28px;height:28px}
+.cmt-form .ig-av i{font-size:9px}
+.cmt-name{grid-column:2/4;border:0;border-bottom:1px dashed #dbdbdb;padding:2px 0;font:600 13px -apple-system,"IBM Plex Sans KR",sans-serif;color:#262626;background:none;min-height:28px;border-radius:0}
+.cmt-msg{border:0;background:none;font:16px -apple-system,"IBM Plex Sans KR",sans-serif;min-height:40px;color:#111;min-width:0}
+.cmt-form input:focus{outline:none;border-color:#0095f6}
+.cmt-send{border:0;background:none;color:#0095f6;font-weight:600;font-size:14px;cursor:pointer;min-height:40px;padding:0 4px}
+.cmt-send:disabled{opacity:.35;cursor:default}
+.cmt-count{grid-column:1/-1;justify-self:end;font-size:11px;color:#8e8e8e;margin-top:-6px;min-height:0}
 </style>
 <script>
 // 개인 초대: 링크 끝에 ?to=이름 (예: ?to=김민지님) — make.html 에서 만들어요
+// ★ Apps Script 웹 앱 주소를 여기 한 곳에만 넣으면 체크인·명예의 전당·사진 댓글이 모두 시트에 저장돼요
+window.GAS_URL='';   // 예: 'https://script.google.com/macros/s/XXXXXXXX/exec'
 window.TO='';
 try{window.TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]/g,'').trim().slice(0,20)}catch(e){}
 </script>
@@ -188,15 +353,16 @@ try{window.TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]
         <svg class="plane" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h44M30 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="12" r="0"/></svg>
         <div class="r"><div class="big">SJ</div><p>수지 도착</p></div>
       </div>
+      <div class="ddp" id="tdday" aria-live="polite"></div>
       <div class="grid">
         <div class="pax"><small>탑승객 PASSENGER</small><strong class="pname" id="name">소중한 하객님</strong></div>
         <div><small>편명 FLIGHT</small><strong>YS0314</strong></div>
         <div><small>좌석 SEAT</small><strong>자유석</strong></div>
         <div><small>탑승 BOARDING</small><strong>14:00</strong></div>
         <div class="key">
-          <div><small>날짜 DATE</small><strong>03.14</strong><em>2027 · 일요일</em></div>
-          <div><small>출발 DEPART</small><strong>14:30</strong><em>오후 2시 30분</em></div>
-          <div><small>게이트 GATE</small><strong class="gate">루이비스안양</strong><em>안양역 직결</em></div>
+          <div><small>날짜 DATE</small><strong>03.14<span>(일)</span></strong></div>
+          <div><small>출발 DEPART</small><strong>14:30</strong></div>
+          <div><small>게이트 GATE</small><strong class="gate">루이비스안양</strong></div>
         </div>
       </div>
     </div>
@@ -207,19 +373,22 @@ try{window.TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]
     </div>
     <div class="checkin" aria-live="polite">
       <h3>✓ 체크인 — 참석 여부를 알려주세요</h3>
-      <input class="rname" id="rname" maxlength="10" placeholder="성함을 적어 주세요" aria-label="회신할 성함" hidden>
+      <label class="rwho" for="rname">회신 이름 <small>원하시면 바꿔 주세요</small></label>
+      <input class="rname" id="rname" maxlength="20" autocomplete="name">
       <div class="opt" role="radiogroup" aria-label="참석 여부">
         <label><input type="radio" name="go" value="참석" checked><span>탑승할게요</span></label>
         <label><input type="radio" name="go" value="불참"><span>다음 비행에</span></label>
       </div>
-      <select id="pax" aria-label="동반 인원"><option>본인 1명</option><option>2명</option><option>3명</option><option>4명 이상</option></select>
-      <div class="opt" role="radiogroup" aria-label="식사">
-        <label><input type="radio" name="meal" value="식사함" checked><span>기내식 O</span></label>
-        <label><input type="radio" name="meal" value="식사 안 함"><span>기내식 X</span></label>
+      <div id="goExtra">
+        <select id="pax" aria-label="동반 인원 (본인 포함)"><option value="1">본인 1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명 이상</option></select>
+        <div class="opt" role="radiogroup" aria-label="식사">
+          <label><input type="radio" name="meal" value="식사함" checked><span>기내식 O</span></label>
+          <label><input type="radio" name="meal" value="식사 안 함"><span>기내식 X</span></label>
+        </div>
       </div>
-      <div class="result" id="result"></div>
+      <div class="result" id="result" hidden></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" id="copyRsvp">내용 복사해서 문자로 보내기</button>
+        <button class="btn" id="sendRsvp">체크인 완료하기 ✈️</button>
         <button class="btn ghost" id="retry">티켓 다시 붙이기</button>
       </div>
     </div>
@@ -243,7 +412,12 @@ try{window.TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]
 
   <section class="card">
     <h2>TO THE GATE</h2><p class="k">루이비스컨벤션 안양점 · 경기도 안양시 만안구 만안로 244, 엔터식스 안양점 8·9층</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-copy="경기도 안양시 만안구 만안로 244">주소 복사</button><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="https://map.kakao.com/?q=%EB%A3%A8%EC%9D%B4%EB%B9%84%EC%8A%A4%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%95%88%EC%96%91%EC%A0%90" target="_blank" rel="noopener">카카오맵</a></div>
+    <div class="mapbox"><span>지도를 불러오는 중…</span><iframe title="루이비스컨벤션 안양점 위치 지도" src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%A7%8C%EC%95%88%EA%B5%AC%20%EB%A7%8C%EC%95%88%EB%A1%9C%20244&z=17&hl=ko&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="maplinks">
+      <a class="btn" href="https://map.naver.com/p/search/%EB%A3%A8%EC%9D%B4%EB%B9%84%EC%8A%A4%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%95%88%EC%96%91%EC%A0%90" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="btn ghost" href="https://map.kakao.com/?q=%EB%A3%A8%EC%9D%B4%EB%B9%84%EC%8A%A4%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%95%88%EC%96%91%EC%A0%90" target="_blank" rel="noopener">카카오맵</a>
+      <button class="btn ghost" data-copy="경기도 안양시 만안구 만안로 244">주소 복사</button>
+    </div>
     <dl><dt>지하철 노선</dt><dd>1호선 안양역 1번 출구 · 2층 맞이방과 바로 연결</dd><dt>버스 노선</dt><dd>안양역 앞 — 1, 6, 15-1, 52, 83, 333, 1303, 1650, 3330, 마을 1·2·3-1·9<br>안양역 건너편 — 1, 2, 6, 11, 12, 81, 83, 마을 2·9</dd><dt>주기장(주차)</dt><dd>엔터식스 건물 주차장 (무료 시간 확인 후 입력)</dd></dl>
   </section>
 
@@ -252,7 +426,102 @@ try{window.TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]
     <div id="accs"></div>
   </section>
 
+  <section class="card brake" id="brake">
+    <h2>TAKE OFF 3.14</h2><p class="k">행복의 나라로 가는 비행기가 활주로를 달려요. 시계가 <b>3.14</b>초가 되는 순간 <b>이륙!</b>을 딱 한 번 눌러 주세요.</p>
+    <div class="bscene" id="bscene" role="button" tabindex="0" aria-label="이륙 — 탭">
+      <canvas id="bcv" aria-hidden="true"></canvas>
+      <div class="btime" id="btime">0.00</div>
+      <div class="bmsg" id="bmsg"></div>
+    </div>
+    <button class="btn bbtn" id="bbtn">이륙! 🛫</button>
+    <div class="bres" id="bres" hidden><strong id="btitle"></strong><p id="bdetail"></p><p class="bwd">3월 14일 화이트데이, 사탕 들고 기다릴게요 🍬</p></div>
+    <div class="coupon" id="coupon" hidden>
+      <div class="cp-top"><span>WHITE DAY CANDY PASS</span><span>YS0314</span></div>
+      <strong>사탕 교환권</strong>
+      <p class="cp-name" id="cpName"></p>
+      <p>예식 당일 <b>3월 14일 오후 2시 30분</b>,<br>루이비스안양 안내데스크에서<br>이 화면을 보여주시면<br>달콤한 사탕을 드려요 🍬</p>
+      <p class="pb-note cn">※ 교환권이 없어도 걱정 마세요<br>오시는 모든 분께 사탕을 드려요</p>
+      <div class="cp-foot"><span id="cpCode"></span><span id="cpWhen"></span></div>
+    </div>
+    <div class="coupon pb" id="photoPass" hidden>
+      <div class="cp-top"><span>PHOTO BOOTH PASS</span><span>YS0314</span></div>
+      <strong>포토부스 이용권 📸</strong>
+      <p class="cp-name" id="pbName"></p>
+      <p>예식 당일 루이비스안양 포토부스에서<br>이 화면을 보여주시고<br>두 사람과 함께 추억을 남겨 주세요</p>
+      <p class="pb-note">※ 이용권이 없어도 포토부스는<br>누구나 자유롭게 이용하실 수 있어요</p>
+      <div class="cp-foot"><span id="pbCode"></span><span id="pbWhen"></span></div>
+    </div>
+    <div class="fame" id="fame">
+      <div class="fame-head"><span>🏆 HALL OF FAME</span><b id="fameCount">0명</b></div>
+      <p class="fame-sub">3.14초에 딱 맞춰 이륙한 명예 기장님들</p>
+      <form class="fame-form" id="fameForm" hidden>
+        <p>🏆 명예의 전당에 올라간 내 이름 — 바꾸고 싶으면 고쳐 주세요</p>
+        <div><input id="fameName" maxlength="20" aria-label="명예의 전당 이름" autocomplete="name"><button class="btn" id="fameBtn">수정</button></div>
+      </form>
+      <ol class="fame-list" id="fameList"></ol>
+      <p class="fame-empty" id="fameEmpty">아직 아무도 없어요. 첫 번째 주인공이 되어 보세요!</p>
+    </div>
+  </section>
+
   <p class="note">혼주 성함·계좌는 예시입니다.</p>
+</div>
+<div class="ig" id="ig" hidden role="dialog" aria-label="사진 크게 보기">
+  <div class="ig-card" id="igCard">
+    <div class="ig-head">
+      <span class="ig-av"><i>Y♥S</i></span>
+      <div><b>yuchang_suji</b><small>루이비스컨벤션 안양점</small></div>
+      <button class="ig-x" id="igClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="ig-media">
+      <div class="ig-track" id="igTrack" tabindex="0"></div>
+      <span class="ig-cnt" id="igCnt">1/1</span>
+      <button class="ig-mute" id="igMute" hidden>🔇</button>
+      <button class="ig-arw l" id="igPrev" aria-label="이전 사진">‹</button>
+      <button class="ig-arw r" id="igNext" aria-label="다음 사진">›</button>
+      <svg class="ig-big" id="igBig" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 21.6 10.6 20.3C5.4 15.6 2 12.5 2 8.7 2 5.6 4.4 3.2 7.5 3.2c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.6 11.6z"/></svg>
+    </div>
+    <div class="ig-dots" id="igDots"></div>
+    <div class="ig-act">
+      <button class="ig-like" id="igLike" aria-label="좋아요" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.6 10.6 20.3C5.4 15.6 2 12.5 2 8.7 2 5.6 4.4 3.2 7.5 3.2c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1 3.1 0 5.5 2.4 5.5 5.5 0 3.8-3.4 6.9-8.6 11.6z"/></svg></button>
+      <button id="igCmt" aria-label="댓글 달기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.7 17.2A9.5 9.5 0 1 0 17.2 20.7L21.5 21.5z"/></svg></button>
+      <button id="igShare" aria-label="청첩장 링크 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 3 9.2 10.1M22 3l-7 18-5.8-10.9L2 7.5z"/></svg></button>
+      <span class="sp"></span>
+      <button id="igSave" aria-label="저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21 12 16 5 21V3h14z"/></svg></button>
+    </div>
+    <div class="ig-body">
+      <p class="ig-likes" id="igLikes">가장 먼저 좋아요를 눌러 주세요</p>
+      <p class="ig-cap"><b>yuchang_suji</b><span id="igCap"></span> <span class="ig-tag">#YS0314</span> <span class="ig-tag">#행복의나라로</span></p>
+      <button class="cmt-more" id="cmtMore" hidden></button>
+      <ul class="cmt-list" id="cmtList"></ul>
+      <p class="ig-date">2027년 3월 14일</p>
+    </div>
+    <form class="cmt-form" id="cmtForm">
+      <span class="ig-av"><i>♥</i></span>
+      <input class="cmt-name" id="cmtName" maxlength="20" aria-label="댓글 이름 (바꿀 수 있어요)" autocomplete="name">
+      <span></span>
+      <input class="cmt-msg" id="cmtMsg" maxlength="50" placeholder="축하 댓글 달기…" aria-label="댓글 내용" autocomplete="off" enterkeyhint="send">
+      <button class="cmt-send" id="cmtSend">게시</button>
+      <small class="cmt-count" id="cmtCount"></small>
+    </form>
+  </div>
+</div>
+<div class="party" id="party" hidden aria-live="assertive" role="dialog" aria-label="퍼펙트 3.14">
+  <canvas id="partyCv" aria-hidden="true"></canvas>
+  <div class="flash" id="flash"></div>
+  <div class="party-card" id="partyCard">
+    <div class="rays" aria-hidden="true"></div>
+    <span class="trophy">🏆</span>
+    <div class="pf" id="pf" aria-label="PERFECT"></div>
+    <strong>3.14</strong>
+    <p id="partyMsg">완벽한 타이밍이에요!</p>
+    <div class="ask" id="fameAsk">
+      <p class="q">명예의 전당에 등록하시겠습니까?</p>
+      <label for="askName">올라갈 이름 (원하시면 바꿔 주세요)</label>
+      <input id="askName" maxlength="20" autocomplete="name">
+      <div class="ask-btns"><button class="btn" id="askYes">등록할게요 🏆</button><button class="btn" id="askNo">괜찮아요</button></div>
+    </div>
+    <button class="btn" id="partyClose" hidden>닫기</button>
+  </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -266,22 +535,39 @@ const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('복사되
 // 바코드: 이름에 따라 모양이 바뀜
 const bars=s=>{let h=0,x=0,out='';for(const ch of s+'MS0417')h=(h*31+ch.charCodeAt(0))>>>0;
   while(x<200){h=(h*1103515245+12345)>>>0;const w=1+(h%4);out+=`<rect x="${x}" width="${w}" height="52" fill="currentColor"/>`;x+=w+1+((h>>8)%3)}return out};
-const render=()=>{
-  $('barcode').innerHTML=bars(TO||'guest');
-  const n=TO?TO.replace(/\s*님$/,''):($('rname').value.trim()||'(성함)');
-  const go=document.querySelector('[name=go]:checked').value,meal=document.querySelector('[name=meal]:checked').value;
-  $('result').textContent=`[유창♥수지 결혼식 참석 회신]\n이름: ${n}\n참석: ${go}${go==='참석'?` · ${$('pax').value} · ${meal}`:''}`;
-};
+$('barcode').innerHTML=bars(TO||'guest');
 $('name').textContent=TO||'소중한 하객님';
-$('rname').hidden=!!TO;$('rname').addEventListener('input',render);
 if(TO)document.title=`${TO}의 탑승권 · Flight YS0314`;
-document.querySelectorAll('[name=go],[name=meal]').forEach(r=>r.addEventListener('change',render));
-$('pax').addEventListener('change',render);
-render();
+
+// ── 체크인(참석 여부): 탑승권 이름으로 자동 회신 → Google 시트에 저장·집계
+const RSVP_URL=window.GAS_URL||'';   // 비어 있으면 이 폰에만 저장되는 데모
+const RNAME=TO||'소중한 하객님';
+$('rname').value=RNAME;
+let dev='';try{dev=localStorage.getItem('ys-dev')||'';if(!dev){dev=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('ys-dev',dev)}}catch(e){dev='x'+Math.random().toString(36).slice(2)}
+const form=()=>{const go=document.querySelector('[name=go]:checked').value;
+  return{type:'rsvp',dev,name:[...$('rname').value.trim()].slice(0,20).join('')||RNAME,go,pax:go==='참석'?Number($('pax').value):0,meal:go==='참석'?document.querySelector('[name=meal]:checked').value:''}};
+const sync=()=>{$('goExtra').hidden=document.querySelector('[name=go]:checked').value!=='참석'};
+document.querySelectorAll('[name=go]').forEach(r=>r.addEventListener('change',sync));sync();
+const sendRsvp=async d=>{
+  if(!RSVP_URL){try{localStorage.setItem('ys-rsvp-demo',JSON.stringify(d))}catch(e){}return true}
+  const j=await (await fetch(RSVP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})).json();
+  if(!j.ok)throw 0;return true;
+};
+const showDone=d=>{const r=$('result');r.hidden=false;r.classList.add('ok');
+  r.textContent=d.go==='참석'?`✓ ${d.name} 체크인 완료!\n참석 · ${d.pax===4?'4명 이상':d.pax+'명'} · ${d.meal}\n바꾸려면 다시 선택하고 눌러 주세요`:`✓ ${d.name} 회신 완료\n이번엔 다음 비행으로… 마음만 감사히 받을게요 💛`};
+try{const prev=JSON.parse(localStorage.getItem('ys-rsvp-mine'));if(prev){
+  if(prev.name)$('rname').value=prev.name;
+  document.querySelector(`[name=go][value="${prev.go}"]`).checked=true;if(prev.pax)$('pax').value=String(prev.pax);
+  if(prev.meal)document.querySelector(`[name=meal][value="${prev.meal}"]`).checked=true;sync();showDone(prev);$('sendRsvp').textContent='회신 수정하기'}}catch(e){}
+$('sendRsvp').onclick=async()=>{
+  const b=$('sendRsvp'),d=form();b.disabled=true;b.textContent='보내는 중…';
+  try{await sendRsvp(d);try{localStorage.setItem('ys-rsvp-mine',JSON.stringify(d))}catch(e){}showDone(d);b.textContent='회신 수정하기';toast('체크인이 완료됐어요')}
+  catch(e){b.textContent='체크인 완료하기 ✈️';toast('전송에 실패했어요. 잠시 후 다시 눌러 주세요')}
+  b.disabled=false;
+};
 
 $('tear').onclick=()=>$('ticket').classList.add('torn');
 $('retry').onclick=()=>$('ticket').classList.remove('torn');
-$('copyRsvp').onclick=()=>copy($('result').textContent);
 
 // 일정
 const plan=[['14:00','탑승 시작','하객 입장 · 포토부스 운영'],['14:30','이륙','예식 시작 · 혼인 서약'],['15:10','순항 고도 도달','사진 촬영'],['15:30','기내식 서비스','연회장 식사']];
@@ -291,12 +577,108 @@ $('tl').innerHTML=plan.map(([t,a,b])=>`<li><time>${t}</time><div><b>${a}</b><spa
 const crew=[['CAPTAIN','유창','○○○ · ○○○의 아들'],['CO-PILOT','수지','○○○ · ○○○의 딸']];
 $('crew').innerHTML=crew.map(([r,n,d])=>`<div><small>${r}</small><b>${n}</b><span>${d}</span></div>`).join('');
 
-// 창가 갤러리
-const sky=['#2f7a5f,#0f3d30','#d9c59a,#a8864c','#3f8a6d,#14503d','#e6d6b2,#b89a62','#25664f,#0a2c22'];
-$('win').innerHTML=sky.map((c,i)=>`<figure style="background:linear-gradient(170deg,${c})">사진 ${i+1}</figure>`).join('');
+// ── 창가 갤러리 (사진·동영상 목록은 여기서 바꿔요. 파일이 없으면 그라데이션이 보여요)
+//   사진:   {id:'g1', img:'img/g1.jpg', cap:'캡션'}
+//   동영상: {id:'v1', video:'img/v1.mp4', poster:'img/v1.jpg', cap:'캡션'}   ← poster는 썸네일(첫 화면) 사진
+//   id는 댓글이 붙는 이름표라서, 순서를 바꿔도 id만 그대로 두면 댓글이 따라가요
+const GALLERY=[
+  {id:'g1',img:'img/g1.jpg',bg:'#2f7a5f,#0f3d30',cap:'우리가 처음 만난 날 ✈️'},
+  {id:'g2',img:'img/g2.jpg',bg:'#d9c59a,#a8864c',cap:'같은 곳을 바라보는 연습 중'},
+  {id:'v1',video:'img/v1.mp4',poster:'img/v1.jpg',bg:'#3f8a6d,#14503d',cap:'우리의 비행 영상 🎬'},
+  {id:'g3',img:'img/g3.jpg',bg:'#e6d6b2,#b89a62',cap:'평생 부기장 해줄래? 💍'},
+  {id:'g4',img:'img/g4.jpg',bg:'#25664f,#0a2c22',cap:'3월 14일, 행복의 나라로 이륙합니다'}
+];
+const thumbTag=g=>{const src=g.video?g.poster:g.img;return src?`<img src="${src}" alt="" loading="lazy" onerror="this.remove()">`:''};
+const PLAY='<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
+$('win').innerHTML=GALLERY.map((g,i)=>`<figure tabindex="0" role="button" aria-label="${g.video?'동영상':'사진'} ${i+1} 크게 보기" data-i="${i}" style="background:linear-gradient(170deg,${g.bg})"><span>${g.video?'동영상':'사진'} ${i+1}</span>${thumbTag(g)}${g.video?PLAY:''}<em class="cbadge" data-c="${g.id}" hidden></em></figure>`).join('');
 const step=d=>$('win').scrollBy({left:d*($('win').firstElementChild.offsetWidth+14),behavior:'smooth'});
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('win').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+$('win').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('figure')){e.preventDefault();openIG(+e.target.dataset.i)}});
+$('win').addEventListener('click',e=>{const f=e.target.closest('figure');if(f)openIG(+f.dataset.i)});
+
+// ── 인스타 스타일 확대 보기
+const ig=$('ig'),tr=$('igTrack');
+tr.innerHTML=GALLERY.map((g,i)=>`<div class="ig-slide" style="background:linear-gradient(170deg,${g.bg})"><span>${g.video?'동영상':'사진'} ${i+1}</span>${
+  g.video?`<video src="${g.video}" ${g.poster?`poster="${g.poster}"`:''} muted loop playsinline preload="metadata" onerror="this.remove()"></video>`:thumbTag(g)}</div>`).join('');
+$('igDots').innerHTML=GALLERY.map(()=>'<i></i>').join('');
+let cur=0,lastFocus=null,liked={},muted=true;
+try{liked=JSON.parse(localStorage.getItem('ys-likes'))||{}}catch(e){}
+const vids=()=>[...tr.querySelectorAll('video')];
+const syncVideo=()=>{
+  vids().forEach(v=>{const on=!ig.hidden&&v.closest('.ig-slide')===tr.children[cur];v.muted=muted;if(on){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()});
+  const isV=!!GALLERY[cur].video;$('igMute').hidden=!isV;$('igMute').innerHTML=muted?'🔇':'🔊';$('igMute').setAttribute('aria-label',muted?'소리 켜기':'소리 끄기');
+};
+$('igMute').onclick=e=>{e.stopPropagation();muted=!muted;syncVideo()};
+const paint=()=>{
+  const g=GALLERY[cur];
+  $('igCnt').textContent=`${cur+1}/${GALLERY.length}`;
+  [...$('igDots').children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+  $('igPrev').disabled=cur===0;$('igNext').disabled=cur===GALLERY.length-1;
+  $('igCap').textContent=g.cap;
+  const on=!!liked[g.id];$('igLike').classList.toggle('on',on);$('igLike').setAttribute('aria-pressed',on);
+  $('igLikes').textContent=on?'♥ 축하의 마음, 잘 받았어요!':'가장 먼저 좋아요를 눌러 주세요';
+  drawComments();syncVideo();
+};
+const goTo=(i,smooth=true)=>{cur=Math.max(0,Math.min(GALLERY.length-1,i));tr.scrollTo({left:cur*tr.clientWidth,behavior:smooth?'smooth':'auto'});showAll=false;paint()};
+tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur){cur=i;showAll=false;paint()}},{passive:true});
+function openIG(i){lastFocus=document.activeElement;ig.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>{goTo(i,false);$('igClose').focus()})}
+const closeIG=()=>{ig.hidden=true;document.body.style.overflow='';syncVideo();if(lastFocus)lastFocus.focus()};
+$('igClose').onclick=closeIG;
+ig.addEventListener('click',e=>{if(!e.target.closest('#igCard'))closeIG()});
+$('igPrev').onclick=()=>goTo(cur-1);$('igNext').onclick=()=>goTo(cur+1);
+document.addEventListener('keydown',e=>{if(ig.hidden||e.target.closest('input,textarea'))return;if(e.key==='Escape')closeIG();if(e.key==='ArrowLeft')goTo(cur-1);if(e.key==='ArrowRight')goTo(cur+1)});
+const setLike=(on)=>{const id=GALLERY[cur].id;if(on)liked[id]=true;else delete liked[id];try{localStorage.setItem('ys-likes',JSON.stringify(liked))}catch(e){}paint()};
+$('igLike').onclick=()=>setLike(!liked[GALLERY[cur].id]);
+// 더블탭 하트
+let lastTap=0;
+tr.addEventListener('pointerup',e=>{const now=Date.now();if(now-lastTap<300){const b=$('igBig');b.classList.remove('go');void b.getBoundingClientRect();b.classList.add('go');setLike(true);lastTap=0}else lastTap=now});
+tr.addEventListener('dblclick',e=>e.preventDefault());
+$('igShare').onclick=()=>copy(location.href);
+$('igSave').onclick=()=>toast('사진은 길게 눌러 저장할 수 있어요');
+$('igCmt').onclick=()=>$('cmtMsg').focus();
+
+// ── 사진별 댓글 (Google 시트 '사진댓글' 탭에 저장)
+const CMT_URL=window.GAS_URL||'';
+const CMT_MAX=50;
+let cdev='';try{cdev=localStorage.getItem('ys-dev')||''}catch(e){}
+let comments=[],showAll=false;
+const cdemo={
+  async list(){try{return JSON.parse(localStorage.getItem('ys-cmt-demo'))||[]}catch(e){return[]}},
+  async add(c){const l=await this.list();l.push({...c,at:new Date().toISOString()});try{localStorage.setItem('ys-cmt-demo',JSON.stringify(l))}catch(e){}return l}
+};
+const csheet={
+  async list(){const j=await (await fetch(CMT_URL+'?type=cmt')).json();if(!j.ok)throw 0;return j.list},
+  async add(c){const j=await (await fetch(CMT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'cmt',...c,dev:cdev})})).json();if(!j.ok)throw 0;return j.list}
+};
+const cstore=CMT_URL?csheet:cdemo;
+const ago=s=>{const m=Math.max(0,(Date.now()-new Date(s))/6e4|0);return m<1?'방금':m<60?m+'분':m<1440?(m/60|0)+'시간':(m/1440|0)+'일'};
+function drawComments(){
+  const id=GALLERY[cur].id,mine=comments.filter(c=>c.p===id);
+  const ul=$('cmtList');ul.replaceChildren();
+  const shown=showAll?mine:mine.slice(-2);
+  shown.forEach(c=>{const li=document.createElement('li'),b=document.createElement('b'),t=document.createElement('span'),s=document.createElement('small');
+    b.textContent=c.name;t.textContent=c.msg;s.textContent=ago(c.at);li.append(b,t,s);ul.append(li)});
+  const more=$('cmtMore');more.hidden=showAll||mine.length<=2;more.textContent=`댓글 ${mine.length}개 모두 보기`;
+  // 썸네일 댓글 수 배지
+  document.querySelectorAll('.cbadge').forEach(e=>{const n=comments.filter(c=>c.p===e.dataset.c).length;e.hidden=!n;e.textContent='💬 '+n});
+}
+$('cmtMore').onclick=()=>{showAll=true;drawComments()};
+$('cmtName').value=(window.TO||'').trim()||'소중한 하객님';
+try{const n=localStorage.getItem('ys-cmt-name');if(n)$('cmtName').value=n}catch(e){}
+const cvalid=()=>{const n=[...$('cmtMsg').value.trim()].length;$('cmtSend').disabled=!n||n>CMT_MAX;$('cmtCount').textContent=n?`${n}/${CMT_MAX}`:''};
+$('cmtMsg').addEventListener('input',cvalid);cvalid();
+$('cmtForm').addEventListener('submit',async e=>{
+  e.preventDefault();if($('cmtSend').disabled)return;
+  const name=[...$('cmtName').value.trim()].slice(0,20).join('')||(window.TO||'').trim()||'소중한 하객님';
+  const msg=[...$('cmtMsg').value.trim()].slice(0,CMT_MAX).join('');
+  $('cmtSend').disabled=true;$('cmtSend').textContent='…';
+  try{comments=await cstore.add({p:GALLERY[cur].id,name,msg});$('cmtMsg').value='';try{localStorage.setItem('ys-cmt-name',name)}catch(x){}showAll=true;drawComments();
+    const ul=$('cmtList');if(ul.lastElementChild)ul.lastElementChild.scrollIntoView({block:'nearest'})}
+  catch(x){toast('댓글 등록에 실패했어요. 잠시 후 다시 시도해 주세요')}
+  $('cmtSend').textContent='게시';cvalid();
+});
+cstore.list().then(l=>{comments=l;drawComments()}).catch(()=>{});
 
 // 계좌
 const accs=[['신랑측',[['신랑 유창','예시은행 000-0000-0000'],['아버지 ○○○','예시은행 111-1111-1111']]],['신부측',[['신부 수지','예시은행 333-3333-3333'],['어머니 ○○○','예시은행 555-5555-5555']]]];
@@ -304,6 +686,20 @@ $('accs').innerHTML=accs.map(([t,l])=>`<details><summary>${t} 계좌 보기</sum
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy(b.dataset.copy)});
 }
 
+
+// ── 탑승권 D-day (한국 시간 기준 날짜 차이)
+{
+  const el=document.getElementById('tdday');
+  const render=()=>{
+    const kst=new Date(Date.now()+9*3600e3);                 // 보는 사람의 시간대와 상관없이 한국 날짜로 계산
+    const today=Date.UTC(kst.getUTCFullYear(),kst.getUTCMonth(),kst.getUTCDate());
+    const d=Math.round((Date.UTC(2027,2,14)-today)/864e5);
+    el.innerHTML=d>0?'<span>✈ 이륙까지</span><b>D-'+d+'</b><span>2027.03.14</span>'
+               :d===0?'<span>✈ 오늘 이륙합니다!</span><b>D-DAY</b>'
+               :'<span>✈ 행복의 나라 비행</span><b>D+'+(-d)+'</b>';
+  };
+  render();setInterval(render,60000);
+}
 
 // ── 탑승 수속 인트로
 // 사진: img에 'img/01.webp' 처럼 경로를 넣으면 그라데이션 대신 사진이 나옵니다
@@ -321,12 +717,8 @@ const IC={
 };
 // t: 'ann'(블러 안내방송) | 'photo'(사진)   ph: 배경으로 쓸 사진 번호
 const SEQ=[
-  {t:'ann',ph:0,ic:'bell',lbl:'CHECK-IN',h:'지금부터\nFlight YS0314\n탑승 수속을 시작하겠습니다',p:TO?`${TO}, 환영합니다\n기장 유창 · 부기장 수지`:'기장 유창 · 부기장 수지'},
-  {t:'photo',ph:0,lbl:'DEPARTURE',h:'2027.03.14',p:'일요일 오후 2시 30분\n저희 두 사람의 첫 비행이 이륙합니다'},
+  {t:'ann',ph:0,ic:'bell',lbl:'CHECK-IN',h:'지금부터\nFlight YS0314\n탑승 수속을 시작하겠습니다',p:(TO?`${TO}, 환영합니다\n`:'')+'2027.03.14 일요일 오후 2시 30분\n기장 유창 · 부기장 수지'},
   {t:'ann',ph:1,ic:'bag',lbl:'SECURITY CHECK',h:'보안 검색대입니다\n소지품 검사를\n진행하겠습니다',p:'설렘 1개, 축하하는 마음 1개 확인…\n통과입니다 ✓'},
-  {t:'photo',ph:1,lbl:'GATE',h:'루이비스안양',ko:true,p:'안양역 2층 맞이방과 바로 연결돼요\n엔터식스 안양점 8·9층'},
-  {t:'ann',ph:2,ic:'scan',lbl:'FINAL CHECK',h:'마지막으로\n소지품을 한 번 더\n확인하겠습니다',p:'환한 웃음, 힘찬 박수, 따뜻한 축복\n모두 챙기셨나요?'},
-  {t:'photo',ph:2,lbl:'THANK YOU',h:'저희의 첫 비행에\n탑승해 주셔서 감사합니다',ko:true,p:'난기류 없는 하늘은 없겠지만\n서로의 안전벨트가 되어\n평생 나란히 날아가겠습니다.\n그 첫 이륙을 곁에서 지켜봐 주세요.'},
   {t:'ann',ph:2,ic:'ticket',lbl:'BOARDING',h:TO?`${TO}의\n티켓 검사를 하겠습니다`:'티켓 검사를 하겠습니다',p:'탑승권을 준비해 주세요',last:true}
 ];
 const $=id=>document.getElementById(id);
@@ -341,8 +733,8 @@ const go=i=>{
   track.style.transform=`translateX(${-cur*100}%)`;
   [...track.children].forEach((el,k)=>el.classList.toggle('on',k===cur));
   [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
-  $('ihint').hidden=cur>0;$('iprev').style.visibility=cur?'visible':'hidden';
-  clearTimeout(auto);if(SEQ[cur].last)auto=setTimeout(board,3200);
+  const L=!!SEQ[cur].last;$('ihint').hidden=!(cur===0||L);$('ihint').textContent=L?'버튼을 누르거나 옆으로 넘기면 탑승권이 나와요 →':'옆으로 넘겨 주세요 →';$('iprev').style.visibility=cur?'visible':'hidden';
+  clearTimeout(auto);
 };
 const board=()=>{
   clearTimeout(auto);intro.classList.add('gone');document.body.classList.remove('lock');
@@ -365,50 +757,259 @@ intro.addEventListener('pointerup',end);intro.addEventListener('pointercancel',e
 requestAnimationFrame(()=>go(0));
 }
 
-// ── 뽈뽈뽈 돌아다니는 작은 비행기
+
+// ── TAKE OFF 3.14: 행복의 나라로 이륙 (클릭 한 번)
+// TOL 안이면 스무스 이륙 + 사탕 교환권, 시계에 정확히 3.14면 퍼펙트. 못 맞춰도 덜컹거리며 결국 이륙해요.
 {
-const cv=document.createElement('canvas');cv.id='sky';cv.setAttribute('aria-hidden','true');document.body.append(cv);
-const ctx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+const TARGET=3.14,OK_MIN=3.00,OK_MAX=3.30,RUNOUT=3.9;   // 3.00~3.30초면 교환권, 정확히 3.14면 명예의 전당
+const sc=$('bscene'),cv=$('bcv'),ctx=cv.getContext('2d');
 let W=0,H=0,dpr=1;
-const fit=()=>{dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr};
-fit();addEventListener('resize',fit);
-const P={x:-30,y:H*0.25,a:0,v:70};          // 위치, 방향(rad), 속도(px/s)
-let tgt=null,loop=0,trail=[],last=performance.now(),puff=0;
-const pick=()=>{tgt={x:30+Math.random()*(W-60),y:40+Math.random()*(H-80)};if(Math.random()<.25)loop=Math.PI*2};
-pick();
-const plane=(x,y,a)=>{
-  ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1.35,1.35);
-  ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6;ctx.shadowOffsetY=3;
-  ctx.fillStyle='#d6b97f';ctx.strokeStyle='#0f3d30';ctx.lineWidth=.9;
-  ctx.beginPath();                            // 주날개
-  ctx.moveTo(2,0);ctx.lineTo(-4,-13);ctx.lineTo(-8,-13);ctx.lineTo(-5,0);ctx.lineTo(-8,13);ctx.lineTo(-4,13);ctx.closePath();ctx.fill();ctx.stroke();
-  ctx.beginPath();                            // 꼬리날개
-  ctx.moveTo(-12,0);ctx.lineTo(-16,-6);ctx.lineTo(-18,-6);ctx.lineTo(-16,0);ctx.lineTo(-18,6);ctx.lineTo(-16,6);ctx.closePath();ctx.fill();ctx.stroke();
-  ctx.beginPath();ctx.ellipse(-4,0,14,3.4,0,0,Math.PI*2);ctx.fill();ctx.stroke();   // 동체
-  ctx.shadowColor='transparent';ctx.fillStyle='#fbf8f1';
-  ctx.beginPath();ctx.arc(7,0,1.4,0,Math.PI*2);ctx.fill();                          // 조종석
+const G={st:'idle',t0:0,t:0,goT:null,goAt:0,out:'',cd:0,raf:0};
+const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=sc.clientWidth;H=sc.clientHeight;cv.width=W*dpr;cv.height=H*dpr;draw()};
+const GY=()=>H*0.76;
+const X0=()=>W*0.08,XL=()=>W*0.66;
+const V=()=>(XL()-X0())/TARGET;            // 활주 속도(px/s)
+const xAt=t=>X0()+V()*t;
+function plane(x,y,tilt){
+  ctx.save();ctx.translate(x,y);ctx.rotate(tilt);const k=Math.max(1.15,W/320);ctx.scale(k,k);
+  ctx.strokeStyle='#f3e7cc';ctx.lineWidth=2;for(const gx of[-10,12]){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,8);ctx.stroke();ctx.fillStyle='#13261f';ctx.beginPath();ctx.arc(gx,10,3,0,7);ctx.fill()}
+  ctx.fillStyle='#d6b97f';ctx.strokeStyle='#0a2c22';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(-28,-6);ctx.lineTo(-34,-22);ctx.lineTo(-27,-22);ctx.lineTo(-16,-8);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-30,-7);ctx.quadraticCurveTo(-30,2,-21,2);ctx.lineTo(19,2);ctx.quadraticCurveTo(32,2,32,-4);ctx.quadraticCurveTo(29,-10,19,-10);ctx.lineTo(-21,-10);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#b8955a';ctx.beginPath();ctx.moveTo(1,-3);ctx.lineTo(15,-3);ctx.lineTo(-1,8);ctx.lineTo(-8,8);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#0f3d30';for(let i=9;i<21;i+=4)ctx.fillRect(i,-7.5,2.4,2.4);ctx.fillRect(24,-8,4.5,2.8);
+  // 동체 로고 Y♡S
+  ctx.font='900 10px "Big Shoulders Display",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('Y',-21,-4);ctx.fillText('S',-6,-4);
+  ctx.fillStyle='#e8829e';ctx.beginPath();ctx.moveTo(-13.5,-1);ctx.bezierCurveTo(-18,-4,-16,-8,-13.5,-6);ctx.bezierCurveTo(-11,-8,-9,-4,-13.5,-1);ctx.fill();
+  ctx.textBaseline='alphabetic';
+  // 꼬리날개 하트
+  ctx.beginPath();ctx.moveTo(-28.5,-12);ctx.bezierCurveTo(-32,-15,-30.5,-18.5,-28.5,-16.5);ctx.bezierCurveTo(-26.5,-18.5,-25,-15,-28.5,-12);ctx.fill();
   ctx.restore();
-};
-const tick=now=>{
-  const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(loop>0){const t=2.6*dt;P.a+=t;loop-=t}    // 가끔 한 바퀴 빙글
-  else{
-    const want=Math.atan2(tgt.y-P.y,tgt.x-P.x);
-    let d=want-P.a;d=Math.atan2(Math.sin(d),Math.cos(d));
-    P.a+=Math.max(-1.6*dt,Math.min(1.6*dt,d))+Math.sin(now/380)*0.9*dt;  // 살랑살랑
-    if(Math.hypot(tgt.x-P.x,tgt.y-P.y)<40)pick();
+}
+function heart(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x,y+r*.9);ctx.bezierCurveTo(x-r*1.6,y-r*.2,x-r*.8,y-r*1.4,x,y-r*.6);ctx.bezierCurveTo(x+r*.8,y-r*1.4,x+r*1.6,y-r*.2,x,y+r*.9);ctx.fill()}
+function draw(){
+  if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const gy=GY(),t=G.t;
+  const sky=ctx.createLinearGradient(0,0,0,gy);sky.addColorStop(0,'#0a2c22');sky.addColorStop(1,'#2a7a5c');ctx.fillStyle=sky;ctx.fillRect(0,0,W,gy);
+  // 행복의 나라 (오른쪽 위 구름 섬)
+  const s=G.st==='done'?t-G.goT:0,glow=G.st==='done'?Math.min(1,s/1.2):.35;
+  ctx.globalAlpha=.35+.65*glow;ctx.fillStyle='#f3e7cc';
+  for(const [cx,cy,r] of [[W*.8,H*.27,20],[W*.87,H*.22,26],[W*.94,H*.27,20],[W*.74,H*.3,13],[W*.99,H*.31,12]]){ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill()}
+  heart(W*.87,H*.13,8,'#e8829e');ctx.fillStyle='#0f3d30';ctx.font='700 12px "IBM Plex Sans KR",sans-serif';ctx.textAlign='center';ctx.fillText('행복의 나라',W*.865,H*.3);
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#0b3326';ctx.fillRect(0,gy,W,H-gy);
+  ctx.fillStyle='#29322e';ctx.fillRect(0,gy,W*0.92,14);
+  ctx.fillStyle='rgba(243,231,204,.85)';for(let x=6;x<W*0.92;x+=26)ctx.fillRect(x,gy+6,13,2);
+  // 이륙 지점 03.14
+  const xl=XL();ctx.fillStyle='#f1c75b';ctx.fillRect(xl-2,gy-2,4,18);
+  ctx.fillRect(xl-1,gy-44,2,42);ctx.beginPath();ctx.moveTo(xl+1,gy-44);ctx.lineTo(xl+44,gy-44);ctx.lineTo(xl+40,gy-36);ctx.lineTo(xl+44,gy-28);ctx.lineTo(xl+1,gy-28);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#0a2c22';ctx.font='900 14px "Big Shoulders Display",sans-serif';ctx.textAlign='left';ctx.fillText('03.14',xl+5,gy-31);
+  // 비행기
+  let x=X0(),y=gy-13,tilt=0;
+  if(G.st==='run')x=xAt(t);
+  else if(G.st==='done'){
+    const bx=xAt(G.goT),smooth=G.out==='perfect'||G.out==='good';
+    x=bx+V()*s*(1+s*.6);
+    if(smooth){y=gy-13-Math.pow(s,1.6)*H*.32;tilt=-Math.min(s*1.1,.32)}
+    else{const b=Math.max(0,1-s/0.9);                                   // 덜컹덜컹 구간
+      y=gy-13-Math.abs(Math.sin(s*16))*9*b-Math.pow(Math.max(0,s-.5),1.6)*H*.36;
+      tilt=Math.sin(s*24)*.12*b-Math.min(Math.max(0,s-.4)*1.1,.32)}
+    if(smooth&&s<1.2){ctx.strokeStyle=`rgba(243,231,204,${.5*(1-s/1.2)})`;ctx.lineWidth=2;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(bx,gy-6);ctx.lineTo(x-30,y+4);ctx.stroke();ctx.setLineDash([])}
+    if(!smooth&&s<1){ctx.fillStyle=`rgba(243,231,204,${.5*(1-s)})`;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(x-20-i*9,gy-3-i*2,3+s*6,0,7);ctx.fill()}}
   }
-  P.v=62+Math.sin(now/900)*14;
-  P.x+=Math.cos(P.a)*P.v*dt;P.y+=Math.sin(P.a)*P.v*dt;
-  if(P.x<-60||P.x>W+60||P.y<-60||P.y>H+60)pick();
-  puff+=dt;if(puff>.09){puff=0;trail.push({x:P.x-Math.cos(P.a)*16,y:P.y-Math.sin(P.a)*16,t:now})}
-  trail=trail.filter(p=>now-p.t<2600);
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-  for(const p of trail){const k=1-(now-p.t)/2600;ctx.fillStyle=`rgba(194,163,107,${(k*.6).toFixed(3)})`;ctx.beginPath();ctx.arc(p.x,p.y,1.2+k*1.3,0,Math.PI*2);ctx.fill()}
-  plane(P.x,P.y,P.a);
-  requestAnimationFrame(tick);
+  plane(x,y,tilt);
+  if(G.st==='done'&&G.out==='perfect'){ctx.fillStyle=`rgba(241,199,91,${Math.max(0,1-s/2)})`;for(let i=0;i<16;i++){const a=i/16*Math.PI*2;ctx.beginPath();ctx.arc(xl+Math.cos(a)*s*90,gy-40+Math.sin(a)*s*60,2.4,0,7);ctx.fill()}}
+}
+const fmt=x=>x.toFixed(2);
+const btn=$('bbtn');
+function loop(now){
+  if(G.st==='count'){
+    const c=3-Math.floor((now-G.cd)/600);
+    if(c<=0){G.st='run';G.t0=now;$('bmsg').textContent='';$('bmsg').classList.remove('big');btn.className='btn bbtn';btn.textContent='이륙! 🛫'}
+    else{$('bmsg').textContent=c;$('bmsg').classList.add('big')}
+  }
+  if(G.st==='run'){G.t=(now-G.t0)/1000;$('btime').textContent=fmt(G.t);if(G.t>=RUNOUT)go(now)}
+  else if(G.st==='done'){G.t=G.goT+(now-G.goAt)/1000}
+  draw();
+  if(G.st==='count'||G.st==='run'||(G.st==='done'&&now-G.goAt<3200))G.raf=requestAnimationFrame(loop);
+}
+function begin(){
+  cancelAnimationFrame(G.raf);Object.assign(G,{st:'count',t:0,goT:null,out:'',cd:performance.now()});
+  $('btime').textContent='0.00';$('btime').classList.remove('hit');$('bres').hidden=true;
+  if(window.YSFame)window.YSFame.hideForm();
+  btn.className='btn bbtn wait';btn.textContent='이륙 준비 중…';
+  G.raf=requestAnimationFrame(loop);
+}
+const TO_=(window.TO||'').trim();
+function go(now){
+  const t=Math.min((now-G.t0)/1000,RUNOUT);
+  G.st='done';G.goT=t;G.goAt=now;G.t=t;
+  const shown=fmt(t),cs=Math.round(parseFloat(shown)*100)-314;   // 화면에 찍힌 숫자 기준으로 판정
+  const missed=t>=RUNOUT;
+  const c100=Math.round(parseFloat(shown)*100);
+  const FAME_TEST=true;   // ⚠️ 임시 테스트: 3.00~4.00초면 퍼펙트(명예의 전당) 처리 — 확인 후 원복
+  G.out=(cs===0||(FAME_TEST&&!missed&&c100>=300&&c100<=400))?'perfect':(c100>=Math.round(OK_MIN*100)&&c100<=Math.round(OK_MAX*100))?'good':cs<0?'early':'late';
+  $('btime').textContent=missed?'—':shown;$('btime').classList.toggle('hit',G.out==='perfect'||G.out==='good');
+  const T={
+    perfect:'완벽한 타이밍! 구름 위를 미끄러지듯 스무스하게 행복의 나라로 떠납니다 🕊️',
+    good:'멋진 이륙! 부드럽게 날아올라 행복의 나라로 떠납니다 ✈️',
+    early:'조금 서둘렀네요! 덜컹— 했지만 무사히 행복의 나라로 떠납니다 💛',
+    late:missed?'활주로 끝에서 아슬아슬! 덜컹덜컹, 그래도 행복의 나라로 떠납니다 💛':'살짝 늦었어요! 덜컹덜컹, 그래도 행복의 나라로 떠납니다 💛'
+  };
+  $('btitle').textContent=T[G.out];
+  $('bdetail').textContent=missed?'이륙 버튼을 놓쳤어요 · 목표 3.14초':`기록 ${shown}초 · 목표 3.14초`+(cs===0?' · 오차 0!':` (${cs>0?'+':'−'}${(Math.abs(cs)/100).toFixed(2)}초)`);
+  $('bres').hidden=false;btn.className='btn bbtn again';btn.textContent='다시 이륙하기 ↺';
+  if(G.out==='perfect'||G.out==='good')issue();
+  if(G.out==='perfect'&&window.YSFame)window.YSFame.perfect();
+  draw();
+}
+function issue(){
+  let code=0;for(const ch of (TO_||'guest')+Date.now())code=(code*31+ch.charCodeAt(0))>>>0;
+  const d=new Date(),when=`ISSUED ${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const prev=(()=>{try{return JSON.parse(localStorage.getItem('ys-candy-pass'))}catch(e){return null}})();
+  const pass=prev||{code:'NO. 0314-'+String(code%10000).padStart(4,'0'),when};
+  try{localStorage.setItem('ys-candy-pass',JSON.stringify(pass))}catch(e){}
+  showPass(pass);
+}
+function showPass(p){
+  const who=TO_?`${TO_} 전용`:'소중한 하객님 전용';
+  $('cpName').textContent=who;$('cpCode').textContent=p.code;$('cpWhen').textContent=p.when;$('coupon').hidden=false;
+  $('pbName').textContent=who;$('pbCode').textContent=p.code.replace('0314-','PB-');$('pbWhen').textContent=p.when;$('photoPass').hidden=false;
+}
+// 교환권은 페이지를 열 때 미리 보여주지 않고, 게임에 성공했을 때만 나타나요 (번호는 이전 성공 기록을 재사용)
+const press=e=>{
+  if(e)e.preventDefault();
+  const now=performance.now();
+  if(G.st==='run')go(now);
+  else if(G.st==='done'||G.st==='idle')begin();
 };
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(tick);
+btn.addEventListener('pointerdown',press);
+btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')press(e)});
+sc.addEventListener('pointerdown',press);
+sc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')press(e)});
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&G.st==='idle'){begin();io.disconnect()}},{threshold:.6});
+io.observe(sc);
+new ResizeObserver(fit).observe(sc);
+}
+
+
+// ── 명예의 전당 (3.14초 퍼펙트) — 방명록과 같은 Apps Script 웹 앱 URL을 쓰면 모든 하객이 함께 봐요
+{
+const FAME_URL=window.GAS_URL||'';   // 비어 있으면 이 폰에만 저장되는 데모
+const $=id=>document.getElementById(id);
+const NAME=(window.TO||'').trim()||'소중한 하객님';   // 탑승권에 찍힌 이름 그대로 등록
+let dev='';try{dev=localStorage.getItem('ys-dev')||'';if(!dev){dev=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('ys-dev',dev)}}catch(e){dev='x'+Math.random().toString(36).slice(2)}
+// 한 폰에 한 줄: 같은 폰에서 다시 올리면 이름만 바뀌어요
+const demo={
+  async list(){try{return JSON.parse(localStorage.getItem('ys-fame-demo'))||[]}catch(e){return[]}},
+  async add(name){const l=await this.list();const i=l.findIndex(x=>x.dev===dev);if(i>=0)l[i].name=name;else l.push({name,dev,at:new Date().toISOString()});try{localStorage.setItem('ys-fame-demo',JSON.stringify(l))}catch(e){}return l}
+};
+const sheet={
+  async list(){const j=await (await fetch(FAME_URL+'?type=fame&dev='+encodeURIComponent(dev))).json();if(!j.ok)throw 0;return j.list},
+  async add(name){const j=await (await fetch(FAME_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'fame',name,dev})})).json();if(!j.ok)throw 0;return j.list}
+};
+const store=FAME_URL?sheet:demo;
+let mine=null;try{mine=localStorage.getItem('ys-fame-me')}catch(e){}
+const render=list=>{
+  $('fameCount').textContent=list.length+'명';
+  const ul=$('fameList');ul.replaceChildren();
+  list.forEach((x,i)=>{const li=document.createElement('li'),n=document.createElement('i');n.textContent=String(i+1).padStart(2,'0');li.append(n,document.createTextNode(x.name));if(x.me||(x.dev&&x.dev===dev))li.className='me';ul.append(li)});
+  $('fameEmpty').hidden=list.length>0;
+};
+// 이름 수정 칸은 이번 판에서 3.14를 맞췄을 때만 보여요
+const showForm=()=>{if(!mine)return;$('fameForm').hidden=false;$('fameName').value=mine};
+store.list().then(render).catch(()=>{$('fameEmpty').textContent='명예의 전당을 불러오지 못했어요'});
+const register=async name=>{
+  name=[...name.trim()].slice(0,20).join('')||NAME;
+  try{const l=await store.add(name);mine=name;try{localStorage.setItem('ys-fame-me',name)}catch(e){}render(l);return true}
+  catch(e){const t=$('toast');t.textContent='등록에 실패했어요. 잠시 후 다시 시도해 주세요';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);return false}
+};
+$('fameForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('fameBtn');b.disabled=true;
+  if(await register($('fameName').value)){const t=$('toast');t.textContent='이름을 바꿨어요';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+  b.disabled=false});
+
+// 축하 이펙트: 로켓 불꽃 + 하트 불꽃 + 반짝이 + 꽃가루 + 섬광/흔들림
+const party=$('party'),pc=$('partyCv'),px=pc.getContext('2d');
+let parts=[],rockets=[],raf=0,tEnd=0,asking=false;
+const COLORS=['#f1c75b','#fff6d6','#e8829e','#f7bccc','#d6b97f','#ffffff','#ffd98a'];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const spark=(x,y,vx,vy,c,o={})=>parts.push({x,y,px:x,py:y,vx,vy,c,life:1,decay:o.decay||rnd(.009,.016),r:o.r||rnd(1.2,2.4),tw:o.tw||false,g:o.g??.05,k:'spark'});
+const burst=(x,y,type)=>{
+  const c1=COLORS[(Math.random()*COLORS.length)|0],c2=COLORS[(Math.random()*COLORS.length)|0];
+  if(type==='heart'){for(let i=0;i<90;i++){const t=i/90*Math.PI*2,hx=16*Math.sin(t)**3,hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));spark(x,y,hx*.33,hy*.33,i%2?'#e8829e':'#f7bccc',{g:.02,decay:.011})}}
+  else if(type==='ring'){for(let i=0;i<80;i++){const a=i/80*Math.PI*2,v=5.2;spark(x,y,Math.cos(a)*v,Math.sin(a)*v,i%2?c1:c2,{g:.035})}for(let i=0;i<40;i++){const a=i/40*Math.PI*2;spark(x,y,Math.cos(a)*2.6,Math.sin(a)*2.6,'#fff6d6',{g:.03})}}
+  else if(type==='willow'){for(let i=0;i<110;i++){const a=Math.random()*Math.PI*2,v=rnd(1,4.5);spark(x,y,Math.cos(a)*v,Math.sin(a)*v,'#f1c75b',{g:.06,decay:.007,r:1.4})}}
+  else{for(let i=0;i<120;i++){const a=Math.random()*Math.PI*2,v=rnd(1.5,6.5);spark(x,y,Math.cos(a)*v,Math.sin(a)*v,i%3?c1:'#ffffff',{tw:true})}}
+};
+const launch=()=>{const W=innerWidth,H=innerHeight;rockets.push({x:rnd(W*.12,W*.88),y:H+10,vx:rnd(-1,1),vy:-rnd(9,12.5),ty:rnd(H*.12,H*.45),type:['heart','ring','willow','glitter','glitter'][(Math.random()*5)|0]})};
+const confetti=n=>{for(let i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:-12,vx:rnd(-1.2,1.2),vy:rnd(1.5,3.5),c:COLORS[(Math.random()*COLORS.length)|0],r:rnd(4,9),life:1,decay:.003,k:'paper',rot:Math.random()*6,vr:rnd(-.25,.25),sw:Math.random()*6})};
+const tick=now=>{
+  const W=innerWidth,H=innerHeight,d=Math.min(2,devicePixelRatio||1);
+  if(pc.width!==Math.round(W*d)||pc.height!==Math.round(H*d)){pc.width=W*d;pc.height=H*d}
+  px.setTransform(d,0,0,d,0,0);px.clearRect(0,0,W,H);
+  const hot=now<tEnd;
+  if(Math.random()<(hot?.11:.035))launch();
+  confetti(hot?5:1);
+  px.globalCompositeOperation='lighter';
+  rockets=rockets.filter(r=>{r.px=r.x;r.py=r.y;r.x+=r.vx;r.y+=r.vy;r.vy+=.12;
+    px.strokeStyle='rgba(255,230,170,.9)';px.lineWidth=2;px.beginPath();px.moveTo(r.x,r.y);px.lineTo(r.x-r.vx*3,r.y-r.vy*3);px.stroke();
+    if(Math.random()<.6)spark(r.x,r.y,rnd(-.4,.4),rnd(.5,1.5),'#ffd98a',{decay:.05,r:1.2,g:0});
+    if(r.y<=r.ty||r.vy>=0){burst(r.x,r.y,r.type);return false}return true});
+  for(const p of parts){
+    if(p.k==='spark'){p.px=p.x;p.py=p.y;p.vx*=.982;p.vy=p.vy*.982+p.g;p.x+=p.vx;p.y+=p.vy;p.life-=p.decay;
+      const a=Math.max(0,p.life)*(p.tw?(Math.random()<.35?.2:1):1);
+      px.globalAlpha=a;px.strokeStyle=p.c;px.lineWidth=p.r;px.lineCap='round';px.beginPath();px.moveTo(p.px-(p.x-p.px)*2,p.py-(p.y-p.py)*2);px.lineTo(p.x,p.y);px.stroke()}
+  }
+  px.globalCompositeOperation='source-over';
+  for(const p of parts){
+    if(p.k==='paper'){p.sw+=.08;p.x+=p.vx+Math.sin(p.sw)*.8;p.y+=p.vy;p.rot+=p.vr;p.life-=p.decay;
+      px.globalAlpha=Math.max(0,p.life);px.fillStyle=p.c;px.save();px.translate(p.x,p.y);px.rotate(p.rot);px.scale(1,Math.abs(Math.cos(p.sw)));px.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);px.restore()}
+  }
+  px.globalAlpha=1;parts=parts.filter(p=>p.life>0&&p.y<H+30);
+  if(!party.hidden)raf=requestAnimationFrame(tick);
+};
+const close=()=>{if(asking)return;party.hidden=true;cancelAnimationFrame(raf);parts=[];rockets=[]};
+party.addEventListener('click',e=>{if(!e.target.closest('.party-card'))close()});
+$('partyClose').onclick=()=>{asking=false;close()};
+$('pf').innerHTML=[...'PERFECT'].map((ch,i)=>`<i style="animation-delay:${.5+i*.08}s">${ch}</i>`).join('');
+const finishAsk=msg=>{asking=false;$('fameAsk').hidden=true;$('partyMsg').textContent=msg;$('partyClose').hidden=false};
+$('askYes').onclick=async()=>{
+  const b=$('askYes');b.disabled=true;b.textContent='등록 중…';
+  const name=[...$('askName').value.trim()].slice(0,20).join('')||NAME;
+  const ok=await register(name);
+  b.disabled=false;b.textContent='등록할게요 🏆';
+  if(ok){finishAsk(`${name}, 명예의 전당에 입성했어요! 🎉`);showForm();tEnd=performance.now()+2500;for(let i=0;i<5;i++)setTimeout(launch,i*120)}
+};
+$('askNo').onclick=()=>finishAsk('괜찮아요! 그래도 완벽한 이륙이었어요 ✨');
+window.YSFame={hideForm(){$('fameForm').hidden=true},perfect(){
+  party.hidden=false;asking=true;
+  $('fameAsk').hidden=false;$('partyClose').hidden=true;
+  $('askName').value=mine||NAME;
+  $('partyMsg').textContent=mine?`${mine}, 또 한 번 완벽한 타이밍!`:'완벽한 타이밍이에요!';
+  $('fameAsk').querySelector('.q').textContent=mine?'명예의 전당 이름을 이대로 둘까요?':'명예의 전당에 등록하시겠습니까?';
+  $('askYes').textContent=mine?'이 이름으로 저장 🏆':'등록할게요 🏆';
+  for(const id of['partyCard','flash']){const el=$(id);el.style.animation='none';void el.offsetWidth;el.style.animation=''}
+  party.style.animation='none';void party.offsetWidth;party.style.animation='';
+  [...$('pf').children].forEach(i=>{i.style.animation='none';void i.offsetWidth;i.style.animation=''});
+  try{navigator.vibrate&&navigator.vibrate([60,40,60,40,180])}catch(e){}
+  cancelAnimationFrame(raf);parts=[];rockets=[];
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    tEnd=performance.now()+5000;
+    const cx=innerWidth/2,cy=innerHeight*.32;burst(cx,cy,'glitter');burst(cx,cy,'ring');setTimeout(()=>burst(cx,cy,'heart'),350);
+    for(let i=0;i<4;i++)setTimeout(launch,200+i*180);
+    raf=requestAnimationFrame(tick);
+  }
+}};
+}
+
+// ── 화면 확대 막기 (iOS 사파리는 viewport 설정을 무시해서 제스처도 직접 막아요)
+{
+  const stop=e=>e.preventDefault();
+  ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,stop,{passive:false}));
+  document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+  let last=0;document.addEventListener('touchend',e=>{const now=Date.now();if(now-last<300&&!e.target.closest('input,textarea,select'))e.preventDefault();last=now},{passive:false});
 }
 </script>
 </body>

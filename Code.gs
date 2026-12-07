@@ -8,7 +8,7 @@
  *
  * 명예의 전당 시트 (3.14초 퍼펙트 이륙, 처음 등록될 때 자동 생성):
  *   A: 등록일시 | B: 이름 | C: 숨김 | D: 기기ID
- * C열(숨김)에 아무 글자나 적으면 명예의 전당에서 빠집니다. 한 폰에 한 줄이고, 같은 폰에서 이름을 바꾸면 그 줄이 수정돼요.
+ * C열(숨김)에 아무 글자나 적으면 명예의 전당에서 빠집니다. 등록할 때마다 한 줄씩 쌓이고, 같은 폰에서 같은 이름은 한 번만 올라가요.
  *
  * 참석여부 시트 (탑승권 체크인, 자동 생성):
  *   A: 최종수정 | B: 이름 | C: 참석 | D: 인원 | E: 식사 | F: 기기ID
@@ -91,7 +91,7 @@ function fameList_(dev) {
     .map(r => ({ at: new Date(r[0]).toISOString(), name: String(r[1]).replace(/^'/, ''), me: !!dev && String(r[3]) === dev }));
 }
 
-// 한 기기당 한 줄: 같은 기기에서 다시 보내면 이름만 수정
+// 등록할 때마다 한 줄씩 추가 (같은 기기에서 같은 이름은 한 번만)
 function fameAdd_(d) {
   const name = clip_(d.name, 20) || '소중한 하객님';
   const dev = clip_(d.dev, 40);
@@ -100,13 +100,15 @@ function fameAdd_(d) {
   const key = 'fame-' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd');
   const cnt = Number(cache.get(key) || 0);
   if (cnt >= DAILY_LIMIT) return json_({ ok: false, error: 'limit' });
-  cache.put(key, String(cnt + 1), 60 * 60 * 24);
   const sh = fameSheet_();
   const last = sh.getLastRow();
-  const devs = last < 2 ? [] : sh.getRange(2, 4, last - 1, 1).getValues().map(r => String(r[0]));
-  const i = devs.indexOf(dev);
-  if (i >= 0) sh.getRange(i + 2, 2, 1, 1).setValues([[safe_(name)]]);
-  else sh.appendRow([new Date(), safe_(name), '', dev]);
+  const rows = last < 2 ? [] : sh.getRange(2, 1, last - 1, 4).getValues();
+  const saved = safe_(name);
+  const dup = rows.some(r => String(r[3]) === dev && (String(r[1]) === saved || String(r[1]) === name));
+  if (!dup) {
+    sh.appendRow([new Date(), saved, '', dev]);
+    cache.put(key, String(cnt + 1), 60 * 60 * 24);
+  }
   return json_({ ok: true, list: fameList_(dev) });
 }
 

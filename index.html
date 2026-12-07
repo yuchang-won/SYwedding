@@ -184,8 +184,11 @@ body.boarded .okstamp{animation:stamp .35s ease-out 2.5s forwards}
 .fame-form div{display:flex;gap:8px}
 .fame-form input{flex:1;min-height:44px;font:16px "IBM Plex Sans KR";border-radius:10px;border:1px solid rgba(194,163,107,.6);background:#fbf8f1;color:var(--ink);padding:0 12px}
 .fame-form .btn{background:var(--gold);color:#0a2c22;font-weight:700}
-.fame-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.fame-list li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(243,231,204,.1);font-size:14px;box-shadow:inset 0 0 0 1px rgba(194,163,107,.35)}
+.fame-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:340px;overflow-y:auto}
+.fame-list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(243,231,204,.08);font-size:14px;box-shadow:inset 0 0 0 1px rgba(194,163,107,.3)}
+.fame-list li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fame-list li time{font-size:12px;color:rgba(243,231,204,.7);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fame-list li.me time{color:#0a2c22}
 .fame-list li i{font-style:normal;font:900 13px "Big Shoulders Display";color:var(--gold)}
 .fame-list li.me{background:var(--gold);color:#0a2c22;font-weight:700;animation:glow 1.2s ease-in-out 3}
 .fame-list li.me i{color:#0a2c22}
@@ -459,10 +462,6 @@ try{window.TO=(new URLSearchParams(location.search).get('to')||'').replace(/[<>]
     <div class="fame" id="fame">
       <div class="fame-head"><span>🏆 HALL OF FAME</span><b id="fameCount">0명</b></div>
       <p class="fame-sub">3.14초에 딱 맞춰 이륙한 명예 기장님들</p>
-      <form class="fame-form" id="fameForm" hidden>
-        <p>🏆 명예의 전당에 올라간 내 이름 — 바꾸고 싶으면 고쳐 주세요</p>
-        <div><input id="fameName" maxlength="20" aria-label="명예의 전당 이름" autocomplete="name"><button class="btn" id="fameBtn">수정</button></div>
-      </form>
       <ol class="fame-list" id="fameList"></ol>
       <p class="fame-empty" id="fameEmpty">아직 아무도 없어요. 첫 번째 주인공이 되어 보세요!</p>
     </div>
@@ -907,34 +906,39 @@ const FAME_URL=window.GAS_URL||'';   // 비어 있으면 이 폰에만 저장되
 const $=id=>document.getElementById(id);
 const NAME=(window.TO||'').trim()||'소중한 하객님';   // 탑승권에 찍힌 이름 그대로 등록
 let dev='';try{dev=localStorage.getItem('ys-dev')||'';if(!dev){dev=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('ys-dev',dev)}}catch(e){dev='x'+Math.random().toString(36).slice(2)}
-// 한 폰에 한 줄: 같은 폰에서 다시 올리면 이름만 바뀌어요
+// 등록할 때마다 새로 올라가요 (같은 폰에서 같은 이름을 또 올리면 중복으로 쌓이지 않아요)
 const demo={
   async list(){try{return JSON.parse(localStorage.getItem('ys-fame-demo'))||[]}catch(e){return[]}},
-  async add(name){const l=await this.list();const i=l.findIndex(x=>x.dev===dev);if(i>=0)l[i].name=name;else l.push({name,dev,at:new Date().toISOString()});try{localStorage.setItem('ys-fame-demo',JSON.stringify(l))}catch(e){}return l}
+  async add(name){const l=await this.list();if(!l.some(x=>x.dev===dev&&x.name===name))l.push({name,dev,at:new Date().toISOString()});try{localStorage.setItem('ys-fame-demo',JSON.stringify(l))}catch(e){}return l}
 };
 const sheet={
   async list(){const j=await (await fetch(FAME_URL+'?type=fame&dev='+encodeURIComponent(dev))).json();if(!j.ok)throw 0;return j.list},
   async add(name){const j=await (await fetch(FAME_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'fame',name,dev})})).json();if(!j.ok)throw 0;return j.list}
 };
 const store=FAME_URL?sheet:demo;
-let mine=null;try{mine=localStorage.getItem('ys-fame-me')}catch(e){}
+let lastName=null;try{lastName=localStorage.getItem('ys-fame-me')}catch(e){}
+// 한국 시간으로 "12월 7일 12:21"
+const when=iso=>{const d=new Date(new Date(iso).getTime()+9*3600e3);if(isNaN(d))return'';
+  return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`};
+let justAdded='';
 const render=list=>{
+  list=[...list].sort((a,b)=>new Date(a.at)-new Date(b.at));
   $('fameCount').textContent=list.length+'명';
   const ul=$('fameList');ul.replaceChildren();
-  list.forEach((x,i)=>{const li=document.createElement('li'),n=document.createElement('i');n.textContent=String(i+1).padStart(2,'0');li.append(n,document.createTextNode(x.name));if(x.me||(x.dev&&x.dev===dev))li.className='me';ul.append(li)});
+  list.forEach((x,i)=>{
+    const li=document.createElement('li'),n=document.createElement('i'),nm=document.createElement('b'),t=document.createElement('time');
+    n.textContent=String(i+1).padStart(2,'0');nm.textContent=x.name;t.textContent=when(x.at);t.dateTime=x.at;
+    li.append(n,nm,t);
+    if((x.me||(x.dev&&x.dev===dev))&&x.name===justAdded)li.className='me';
+    ul.append(li)});
   $('fameEmpty').hidden=list.length>0;
 };
-// 이름 수정 칸은 이번 판에서 3.14를 맞췄을 때만 보여요
-const showForm=()=>{if(!mine)return;$('fameForm').hidden=false;$('fameName').value=mine};
 store.list().then(render).catch(()=>{$('fameEmpty').textContent='명예의 전당을 불러오지 못했어요'});
 const register=async name=>{
   name=[...name.trim()].slice(0,20).join('')||NAME;
-  try{const l=await store.add(name);mine=name;try{localStorage.setItem('ys-fame-me',name)}catch(e){}render(l);return true}
+  try{const l=await store.add(name);lastName=name;justAdded=name;try{localStorage.setItem('ys-fame-me',name)}catch(e){}render(l);return true}
   catch(e){const t=$('toast');t.textContent='등록에 실패했어요. 잠시 후 다시 시도해 주세요';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);return false}
 };
-$('fameForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('fameBtn');b.disabled=true;
-  if(await register($('fameName').value)){const t=$('toast');t.textContent='이름을 바꿨어요';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
-  b.disabled=false});
 
 // 축하 이펙트: 로켓 불꽃 + 하트 불꽃 + 반짝이 + 꽃가루 + 섬광/흔들림
 const party=$('party'),pc=$('partyCv'),px=pc.getContext('2d');
@@ -986,16 +990,16 @@ $('askYes').onclick=async()=>{
   const name=[...$('askName').value.trim()].slice(0,20).join('')||NAME;
   const ok=await register(name);
   b.disabled=false;b.textContent='등록할게요 🏆';
-  if(ok){finishAsk(`${name}, 명예의 전당에 입성했어요! 🎉`);showForm();tEnd=performance.now()+2500;for(let i=0;i<5;i++)setTimeout(launch,i*120)}
+  if(ok){finishAsk(`${name}, 명예의 전당에 입성했어요! 🎉`);tEnd=performance.now()+2500;for(let i=0;i<5;i++)setTimeout(launch,i*120)}
 };
 $('askNo').onclick=()=>finishAsk('괜찮아요! 그래도 완벽한 이륙이었어요 ✨');
-window.YSFame={hideForm(){$('fameForm').hidden=true},perfect(){
+window.YSFame={hideForm(){},perfect(){
   party.hidden=false;asking=true;
   $('fameAsk').hidden=false;$('partyClose').hidden=true;
-  $('askName').value=mine||NAME;
-  $('partyMsg').textContent=mine?`${mine}, 또 한 번 완벽한 타이밍!`:'완벽한 타이밍이에요!';
-  $('fameAsk').querySelector('.q').textContent=mine?'명예의 전당 이름을 이대로 둘까요?':'명예의 전당에 등록하시겠습니까?';
-  $('askYes').textContent=mine?'이 이름으로 저장 🏆':'등록할게요 🏆';
+  $('askName').value=NAME;
+  $('partyMsg').textContent='완벽한 타이밍이에요!';
+  $('fameAsk').querySelector('.q').textContent='명예의 전당에 등록하시겠습니까?';
+  $('askYes').textContent='등록할게요 🏆';
   for(const id of['partyCard','flash']){const el=$(id);el.style.animation='none';void el.offsetWidth;el.style.animation=''}
   party.style.animation='none';void party.offsetWidth;party.style.animation='';
   [...$('pf').children].forEach(i=>{i.style.animation='none';void i.offsetWidth;i.style.animation=''});

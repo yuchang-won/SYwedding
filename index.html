@@ -583,15 +583,16 @@ const crew=[['CAPTAIN','유창','○○○ · ○○○의 아들'],['CO-PILOT',
 $('crew').innerHTML=crew.map(([r,n,d])=>`<div><small>${r}</small><b>${n}</b><span>${d}</span></div>`).join('');
 
 // ── 창가 갤러리 (사진·동영상 목록은 여기서 바꿔요. 파일이 없으면 그라데이션이 보여요)
-//   사진:   {id:'g1', img:'img/g1.jpg', cap:'캡션'}
-//   동영상: {id:'v1', video:'img/v1.mp4', poster:'img/v1.jpg', cap:'캡션'}   ← poster는 썸네일(첫 화면) 사진
+//   사진:   {id:'g1', img:'img/04.jpg', cap:'캡션'}
+//   동영상: {id:'v1', video:'img/06.mp4', poster:'img/06.jpg', cap:'캡션'}   ← poster는 썸네일(첫 화면) 사진
+//   파일 번호: 인트로 01~03 → 갤러리 04부터 순서대로 (동영상은 같은 번호로 .mp4 + 썸네일 .jpg)
 //   id는 댓글이 붙는 이름표라서, 순서를 바꿔도 id만 그대로 두면 댓글이 따라가요
 const GALLERY=[
-  {id:'g1',img:'img/g1.jpg',bg:'#2f7a5f,#0f3d30',cap:'우리가 처음 만난 날 ✈️'},
-  {id:'g2',img:'img/g2.jpg',bg:'#d9c59a,#a8864c',cap:'같은 곳을 바라보는 연습 중'},
-  {id:'v1',video:'img/v1.mp4',poster:'img/v1.jpg',bg:'#3f8a6d,#14503d',cap:'우리의 비행 영상 🎬'},
-  {id:'g3',img:'img/g3.jpg',bg:'#e6d6b2,#b89a62',cap:'평생 부기장 해줄래? 💍'},
-  {id:'g4',img:'img/g4.jpg',bg:'#25664f,#0a2c22',cap:'3월 14일, 행복의 나라로 이륙합니다'}
+  {id:'g1',img:'img/04.jpg',bg:'#2f7a5f,#0f3d30',cap:'우리가 처음 만난 날 ✈️'},
+  {id:'g2',img:'img/05.jpg',bg:'#d9c59a,#a8864c',cap:'같은 곳을 바라보는 연습 중'},
+  {id:'v1',video:'img/06.mp4',poster:'img/06.jpg',bg:'#3f8a6d,#14503d',cap:'우리의 비행 영상 🎬'},
+  {id:'g3',img:'img/07.jpg',bg:'#e6d6b2,#b89a62',cap:'평생 부기장 해줄래? 💍'},
+  {id:'g4',img:'img/08.jpg',bg:'#25664f,#0a2c22',cap:'3월 14일, 행복의 나라로 이륙합니다'}
 ];
 const thumbTag=g=>{const src=g.video?g.poster:g.img;return src?`<img src="${src}" alt="" loading="lazy" onerror="this.remove()">`:''};
 const PLAY='<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
@@ -707,12 +708,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 }
 
 // ── 탑승 수속 인트로
-// 사진: img에 'img/01.webp' 처럼 경로를 넣으면 그라데이션 대신 사진이 나옵니다
+// 인트로 사진: img/01.jpg ~ 03.jpg (파일이 없으면 그라데이션이 나와요)
 {
 const PH=[
   {img:'img/01.jpg',bg:'linear-gradient(165deg,#2f7a5f,#0f3d30 60%,#0a2c22)'},
-  {img:'',bg:'linear-gradient(165deg,#d9c59a,#8a6d3b 60%,#2c2412)'},
-  {img:'',bg:'linear-gradient(165deg,#3f8a6d,#14503d 60%,#0a2c22)'}
+  {img:'img/02.jpg',bg:'linear-gradient(165deg,#d9c59a,#8a6d3b 60%,#2c2412)'},
+  {img:'img/03.jpg',bg:'linear-gradient(165deg,#3f8a6d,#14503d 60%,#0a2c22)'}
 ];
 const IC={
   bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',

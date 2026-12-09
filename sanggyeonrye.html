@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상견례 프레젠테이션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ✏️ 내용 수정은 맨 아래 <script> 안의 DATA 부분만 바꾸시면 됩니다.
+   조작: ← → / 스페이스 / 화면 좌우 클릭 · F = 전체화면
+   ============================================================ */
+:root{
+  --ivory:#fbf7f1; --paper:#ffffff; --ink:#3b2f2f; --muted:#8a7a72;
+  --rose:#b5525c; --rose-soft:#f3dfe0; --gold:#b8935a; --gold-soft:#efe4d2;
+  --sky:#5b7fa6; --sky-soft:#dfe8f2; --line:#e8ddd2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2b2424;overflow:hidden}
+body{font-family:'Gowun Dodum',sans-serif;color:var(--ink)}
+.viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--ivory);border-radius:6px;overflow:hidden;
+  padding:64px 80px;display:flex;flex-direction:column;opacity:0;pointer-events:none;
+  transition:opacity .45s ease, transform .45s ease;transform:translateX(24px)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide::before{content:"";position:absolute;inset:18px;border:1px solid var(--gold-soft);border-radius:4px;pointer-events:none}
+.serif{font-family:'Gowun Batang',serif}
+h2.title{font-family:'Gowun Batang',serif;font-size:40px;font-weight:700;letter-spacing:-.5px;margin-bottom:6px}
+.eyebrow{font-size:15px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.sub{color:var(--muted);font-size:18px}
+.hr{width:56px;height:2px;background:var(--rose);margin:18px 0 26px}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;background:var(--gold-soft);color:#7a5d33;margin:0 6px 6px 0}
+
+/* cover */
+.cover{align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(circle at 50% 40%,#fff 0%,var(--ivory) 60%,#f4ebe0 100%)}
+.cover .names{font-family:'Gowun Batang',serif;font-size:64px;font-weight:700;margin:18px 0 10px;display:flex;align-items:center;gap:28px}
+.cover .names .heart{color:var(--rose);font-size:40px}
+.cover .role{display:block;font-size:16px;color:var(--muted);font-family:'Gowun Dodum';letter-spacing:2px;margin-bottom:4px}
+.cover .tag{font-size:22px;color:var(--muted)}
+.cover .date{margin-top:30px;font-size:20px;color:var(--rose);letter-spacing:1px}
+.flower{position:absolute;font-size:120px;opacity:.12}
+
+/* agenda */
+.agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.agenda .item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 24px;cursor:pointer;transition:.2s}
+.agenda .item:hover{border-color:var(--rose);transform:translateY(-3px)}
+.agenda .no{font-family:'Gowun Batang';font-size:30px;color:var(--rose)}
+.agenda .nm{font-size:22px;margin-top:6px}
+.agenda .ds{font-size:15px;color:var(--muted);margin-top:4px}
+
+/* profile */
+.profile{display:grid;grid-template-columns:330px 1fr;gap:56px;flex:1;align-items:center}
+.photo{width:330px;height:420px;border-radius:180px 180px 16px 16px;background:var(--paper) center/cover no-repeat;
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-direction:column;
+  color:var(--muted);cursor:pointer;position:relative;overflow:hidden;font-size:15px;text-align:center}
+.photo .emoji{font-size:90px;margin-bottom:10px}
+.photo.has .ph{display:none}
+.photo .badge{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:6px 18px;border-radius:999px;color:#fff;font-size:15px}
+.groom .badge{background:var(--sky)} .bride .badge{background:var(--rose)}
+.pname{font-family:'Gowun Batang';font-size:46px;font-weight:700}
+.pname small{font-size:18px;color:var(--muted);font-weight:400;margin-left:10px;font-family:'Gowun Dodum'}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-bottom:4px}
+.fact span{font-size:17px}
+.timeline{list-style:none;border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
+.timeline li{position:relative;margin-bottom:10px;font-size:17px}
+.timeline li::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--gold)}
+.timeline li em{font-style:normal;color:var(--gold);display:inline-block;width:78px}
+.quote{margin-top:16px;padding:14px 18px;background:var(--paper);border-radius:12px;font-family:'Gowun Batang';font-size:18px;border-left:3px solid var(--rose)}
+.groom .quote{border-left-color:var(--sky)}
+
+/* story */
+.story{display:flex;gap:0;margin-top:30px;position:relative;flex:1;align-items:flex-start}
+.story::before{content:"";position:absolute;left:40px;right:40px;top:44px;height:2px;background:linear-gradient(90deg,var(--sky),var(--rose))}
+.step{flex:1;text-align:center;position:relative;padding:0 12px}
+.step .dot{width:88px;height:88px;margin:0 auto 18px;border-radius:50%;background:var(--paper);border:2px solid var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:38px;position:relative;z-index:1}
+.step .d{color:var(--gold);font-size:15px;letter-spacing:1px}
+.step .t{font-family:'Gowun Batang';font-size:22px;font-weight:700;margin:4px 0 8px}
+.step .x{font-size:15px;color:var(--muted);line-height:1.6}
+
+/* family */
+.families{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1}
+.fam{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 32px}
+.fam h3{font-family:'Gowun Batang';font-size:24px;margin-bottom:16px}
+.fam.g h3{color:var(--sky)} .fam.b h3{color:var(--rose)}
+.member{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:17px}
+.member:last-child{border:none}
+.member .rel{width:70px;color:var(--muted);font-size:15px}
+.member .nm{width:90px;font-weight:700}
+.member .ds{color:var(--muted);font-size:15px}
+
+/* wedding */
+.wedding{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;flex:1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 32px}
+.bigdate{font-family:'Gowun Batang';font-size:34px;font-weight:700;color:var(--rose)}
+.row{display:flex;gap:14px;margin-top:14px;font-size:17px;line-height:1.5}
+.row b{width:64px;flex:none;color:var(--muted);font-weight:400}
+.dday{display:flex;gap:12px;margin-top:22px}
+.dday div{flex:1;background:var(--rose-soft);border-radius:12px;text-align:center;padding:12px 0}
+.dday strong{display:block;font-family:'Gowun Batang';font-size:34px;color:var(--rose)}
+.dday span{font-size:13px;color:var(--muted)}
+.plan{list-style:none}
+.plan li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:17px}
+.plan li:last-child{border:none}
+.plan .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex:none}
+.plan li.done .ck{background:var(--gold)}
+.plan li.done .tx{color:var(--muted);text-decoration:line-through}
+.plan .when{margin-left:auto;color:var(--gold);font-size:15px}
+
+/* ---------- 미리 보는 손자 / 손녀 ---------- */
+.baby{padding:44px 60px 40px;text-align:center;background:linear-gradient(90deg,#eef4fb 0%,#fff 50%,#fcf0f3 100%)}
+.bcard.boy{--k:#5b8fd6;--k-soft:#e3eefb;--k-deep:#3f6fb3}
+.bcard.girl{--k:#e0708a;--k-soft:#fde7ec;--k-deep:#c24f6b}
+.baby .ttl{font-family:'Jua',sans-serif;font-size:50px;color:var(--ink);letter-spacing:1px}
+.baby .ttl .bl{color:#3f6fb3} .baby .ttl .pk{color:#c24f6b}
+.baby .ttl small{font-size:24px;color:var(--muted);margin-left:8px}
+.baby .sub{font-size:17px;margin-top:2px}
+.bb-row{display:grid;grid-template-columns:170px 1fr 170px;align-items:center;gap:24px;flex:1;margin-top:8px}
+.parentpic{display:flex;flex-direction:column;align-items:center;gap:8px}
+.parentpic .pic{width:150px;height:150px;border-radius:50%;background:#fff center/cover no-repeat;border:5px solid #fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:70px;cursor:pointer}
+.parentpic.g .pic{outline:3px solid var(--sky-soft)} .parentpic.b .pic{outline:3px solid var(--rose-soft)}
+.parentpic.has .pic{font-size:0}
+.parentpic .nm{font-family:'Jua';font-size:22px}
+.parentpic.g .nm{color:var(--sky)} .parentpic.b .nm{color:var(--rose)}
+.cards{display:flex;justify-content:center;gap:48px}
+.bcard{width:290px;height:370px;border-radius:22px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);cursor:pointer;
+  display:flex;flex-direction:column;overflow:hidden;transition:transform .25s, box-shadow .25s;position:relative;border:3px solid transparent}
+.bcard:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 16px 40px rgba(0,0,0,.14);border-color:var(--k)}
+.bcard .face{flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--k-soft),#fff);
+  position:relative;background-size:cover;background-position:center}
+.bcard .q{font-family:'Jua';font-size:120px;color:var(--k);opacity:.85;animation:bob 2.4s ease-in-out infinite}
+.bcard:nth-child(2) .q{animation-delay:.6s}
+.bcard .ribbon{font-size:16px !important;padding:5px 14px !important}
+@keyframes bob{50%{transform:translateY(-8px) scale(1.04)}}
+.bcard .ribbon{position:absolute;top:12px;left:12px;font-size:13px;background:var(--k);color:#fff;padding:3px 10px;border-radius:999px}
+.bcard .info{padding:14px 16px 16px}
+.bcard .ratio{font-family:'Jua';font-size:24px;display:flex;justify-content:center;gap:8px}
+.bcard .ratio .d{color:var(--sky)} .bcard .ratio .m{color:var(--rose)}
+.bcard .bar{height:10px;border-radius:999px;background:var(--rose);overflow:hidden;margin-top:8px}
+.bcard .bar i{display:block;height:100%;background:var(--sky)}
+.bcard.revealed .q{display:none}
+.bcard .done{display:none;position:absolute;top:12px;right:12px;font-size:13px;background:#fff;color:var(--k-deep);padding:3px 10px;border-radius:999px}
+.bcard.revealed .done{display:block}
+.bcard .set{position:absolute;bottom:8px;right:8px;font-size:12px;border:none;background:rgba(255,255,255,.85);border-radius:999px;padding:3px 9px;cursor:pointer;color:var(--muted)}
+.bb-foot{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* 공개 오버레이 */
+.reveal{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;
+  background:rgba(30,22,26,.88);overflow:hidden;border-radius:6px;color:#fff}
+.reveal.on{display:flex}
+.reveal .drum{display:flex;flex-direction:column;align-items:center}
+.reveal .drum .sticks{font-size:110px;animation:shake .12s linear infinite}
+.reveal .drum .txt{font-family:'Jua';font-size:72px;margin-top:10px;letter-spacing:4px}
+.reveal .drum .txt span{display:inline-block;animation:hop .5s ease-in-out infinite}
+.reveal .drum .lbl{font-size:22px;opacity:.8;margin-top:8px}
+@keyframes shake{0%{transform:rotate(-6deg) translateX(-4px)}50%{transform:rotate(6deg) translateX(4px)}100%{transform:rotate(-6deg) translateX(-4px)}}
+@keyframes hop{50%{transform:translateY(-14px)}}
+.reveal .spot{position:absolute;width:900px;height:900px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(255,255,255,.0),rgba(255,230,150,.18),rgba(255,255,255,0),rgba(255,230,150,.18),rgba(255,255,255,0),rgba(255,230,150,.18),rgba(255,255,255,0));
+  animation:spin 8s linear infinite;display:none}
+.reveal.shown .spot{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reveal .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.reveal .flash.go{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.reveal .result{display:none;align-items:center;gap:40px;position:relative;z-index:2}
+.reveal.shown .drum{display:none}
+.reveal.shown .result{display:flex}
+.reveal .mini{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeup .6s .5s forwards}
+.reveal .mini .pic{width:120px;height:120px;border-radius:50%;background:#fff center/cover;border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:56px}
+.reveal .mini.has .pic{font-size:0}
+.reveal .mini b{font-family:'Jua';font-size:40px}
+.reveal .mini.g b{color:#9cc0ec} .reveal .mini.b b{color:#f5a3b5}
+.reveal .mini span{font-size:16px;opacity:.85}
+.reveal .main{display:flex;flex-direction:column;align-items:center}
+.reveal .kid{width:400px;height:400px;border-radius:28px;background:#fff center/cover no-repeat;border:8px solid #fff;
+  box-shadow:0 0 0 6px var(--kc,#f3c2cb),0 20px 60px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;
+  flex-direction:column;color:var(--muted);font-size:16px;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+.reveal .kid .em{font-size:160px;line-height:1}
+.reveal .kid.has > *{display:none}
+@keyframes pop{0%{transform:scale(0) rotate(-12deg)}70%{transform:scale(1.08) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
+.reveal .cap{font-family:'Jua';font-size:44px;margin-top:22px;opacity:0;animation:fadeup .6s .4s forwards}
+.reveal .cap small{display:block;font-family:'Gowun Dodum';font-size:18px;opacity:.75;margin-top:4px}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.reveal .close{position:absolute;top:22px;right:26px;font-size:15px;color:#fff;opacity:.7;background:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;cursor:pointer;z-index:3}
+.confetti{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;z-index:1;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(800px) rotate(720deg)}}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.qz{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 24px;cursor:pointer;transition:.2s;min-height:118px}
+.qz:hover{border-color:var(--gold)}
+.qz .qq{font-size:19px;line-height:1.5}
+.qz .qq b{color:var(--rose);font-family:'Gowun Batang';margin-right:6px}
+.qz .aa{margin-top:10px;font-size:17px;color:var(--gold);opacity:0;transform:translateY(-4px);transition:.3s}
+.qz.open .aa{opacity:1;transform:none}
+.qz .hint{font-size:13px;color:var(--muted);margin-top:8px}
+.qz.open .hint{display:none}
+
+/* closing */
+.closing{align-items:center;justify-content:center;text-align:center;background:linear-gradient(160deg,#fff 0%,var(--ivory) 50%,var(--rose-soft) 100%)}
+.closing .big{font-family:'Gowun Batang';font-size:52px;font-weight:700;line-height:1.35}
+.closing .toast{margin-top:36px;display:inline-block;padding:20px 40px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.closing .toast .l{font-size:15px;color:var(--muted);margin-bottom:6px}
+.closing .toast .t{font-family:'Gowun Batang';font-size:30px;color:var(--rose)}
+
+/* chrome */
+.hud{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+  background:rgba(0,0,0,.45);color:#fff;padding:6px 10px;border-radius:999px;font-size:13px;z-index:10;transition:opacity .3s}
+.hud button{background:none;border:none;color:#fff;font-size:16px;cursor:pointer;padding:2px 8px}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--rose);z-index:10;transition:width .3s}
+body.idle .hud{opacity:0}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="viewport"><div class="stage" id="stage"></div></div>
+<div class="hud" id="hud">
+  <button id="prev" title="이전">‹</button><span id="count">1 / 1</span><button id="next" title="다음">›</button>
+  <button id="snd" title="효과음 켜기/끄기">🔊</button>
+  <button id="fs" title="전체화면 (F)">⛶</button>
+</div>
+<input type="file" id="fileInput" accept="image/*" hidden>
+
+<script>
+/* ==================================================================
+   ✏️ 여기만 수정하세요 — 모든 슬라이드가 아래 내용으로 자동 생성됩니다.
+
+   📷 사진 넣는 법 (둘 중 편한 방법)
+   ① 이 html 파일 옆에 photos 폴더를 만들고 아래 이름 그대로 사진을 넣기
+      photos/groom.jpg  photos/bride.jpg   ← 신랑·신부 얼굴
+      photos/boy_50.jpg   ← 손자 (아빠 50 : 엄마 50)
+      photos/girl_50.jpg  ← 손녀 (아빠 50 : 엄마 50)
+   ② 발표 화면에서 얼굴 동그라미 / 카드의 📷 버튼을 눌러 직접 고르기
+   ================================================================== */
+const DATA = {
+  groom: {
+    name: "홍길동", en: "Gildong Hong", emoji: "🤵", photo: "photos/groom.jpg",
+    born: "1994년 3월", home: "광명", job: "IT 회사 개발자", mbti: "ISTJ",
+    tags: ["성실함 끝판왕", "주말 요리사", "등산", "축구"],
+    history: [["2013", "OO고등학교 졸업"], ["2020", "OO대학교 컴퓨터공학과 졸업"], ["2020~", "(주)OO 서비스개발팀 근무"]],
+    quote: "춘향이를 만나고 매일이 주말 같습니다. 평생 아끼며 살겠습니다."
+  },
+  bride: {
+    name: "성춘향", en: "Chunhyang Sung", emoji: "👰", photo: "photos/bride.jpg",
+    born: "1996년 8월", home: "신림", job: "초등학교 교사", mbti: "ENFP",
+    tags: ["웃음 많은", "여행 계획러", "필라테스", "베이킹"],
+    history: [["2015", "OO여자고등학교 졸업"], ["2019", "OO교육대학교 졸업"], ["2019~", "OO초등학교 재직"]],
+    quote: "든든한 사람을 만나 감사합니다. 두 가족 모두 잘 모시겠습니다."
+  },
+  // 미리 보는 손자·손녀 — dad = 아빠 닮음 %, 엄마는 자동으로 (100 - dad)%
+  babies: {
+    boy:  [ { dad: 50, img: "photos/boy_50.jpg" } ],
+    girl: [ { dad: 50, img: "photos/girl_50.jpg" } ]
+  },
+  drumSeconds: 3,   // 두구두구 시간(초)
+  story: [
+    { emoji: "☕", date: "2022.04", title: "첫 만남", desc: "친구 소개로 신도림의<br>작은 카페에서" },
+    { emoji: "🌸", date: "2022.05", title: "연애 시작", desc: "세 번째 데이트,<br>안양천 벚꽃길에서 고백" },
+    { emoji: "✈️", date: "2024.10", title: "첫 해외여행", desc: "제주도 대신 오사카…<br>길 잃고 더 친해짐" },
+    { emoji: "💍", date: "2026.09", title: "프러포즈", desc: "한강 노을 앞에서<br>\"평생 함께 해줄래?\"" },
+    { emoji: "👨‍👩‍👧‍👦", date: "오늘", title: "상견례", desc: "두 가족이<br>처음 만나는 날" }
+  ],
+  family: {
+    groom: [["아버지", "홍판서", "등산을 좋아하시는 원조 체력왕"], ["어머니", "김춘섬", "손맛 좋기로 동네에서 유명"], ["형", "홍인형", "든든한 조카 바보"]],
+    bride: [["아버지", "성참판", "낚시가 취미, 말수는 적지만 정 많으심"], ["어머니", "월매", "노래 교실 에이스"], ["동생", "성향단", "언니 결혼 최대 수혜자(?)"]]
+  },
+  wedding: {
+    datetime: "2027-05-15T12:30:00",
+    dateText: "2027년 5월 15일 토요일", timeText: "낮 12시 30분",
+    venue: "OO웨딩홀 3층 그랜드볼룸",
+    address: "서울 영등포구 OO로 123",
+    transport: "영등포역 3번 출구 도보 5분 (셔틀 운행)",
+    parking: "건물 지하 2시간 무료",
+    plan: [["상견례", "2026.11", true], ["예식장 계약", "2026.10", true], ["스드메 예약", "2026.12", false],
+           ["웨딩 촬영", "2027.02", false], ["청첩장 발송", "2027.04", false], ["본식", "2027.05.15", false]]
+  },
+  quiz: [
+    { q: "신랑이 신부에게 처음 건넨 말은?", a: "\"혹시… 커피 뭐 드실래요?\"" },
+    { q: "두 사람이 가장 많이 다툰 주제는?", a: "짜장면 vs 짬뽕 (결론: 짬짜면)" },
+    { q: "신부가 꼽은 신랑의 반전 매력은?", a: "무뚝뚝해 보이지만 강아지 앞에선 아기 말투" },
+    { q: "신혼여행지는 어디일까요?", a: "이탈리아 🇮🇹 (부모님 선물도 약속!)" }
+  ],
+  closing: { line1: "부족한 저희 두 사람,", line2: "앞으로 잘 부탁드립니다", toastLead: "건배사 — 선창 \"두 집안이\" / 후창", toast: "\"하나 되어!\" 🥂" }
+};
+/* ================================================================== */
+
+const G = DATA.groom, B = DATA.bride, W = DATA.wedding;
+const slides = [];
+
+slides.push(`<section class="slide cover">
+  <div class="flower" style="top:40px;left:60px">🌿</div><div class="flower" style="bottom:40px;right:60px">🌸</div>
+  <div class="eyebrow">Our First Family Meeting</div>
+  <div class="tag serif">두 가족이 하나 되는 날</div>
+  <div class="names"><div><span class="role">신랑</span>${G.name}</div><span class="heart">♥</span><div><span class="role">신부</span>${B.name}</div></div>
+  <div class="hr" style="margin:10px auto"></div>
+  <div class="date">${W.dateText} · ${W.venue.split(" ")[0]}</div>
+</section>`);
+
+const agenda = [["01","신랑·신부 소개","오늘의 주인공들",2],["02","우리의 이야기","만남부터 프러포즈까지",4],["03","가족 소개","새로 생기는 가족들",5],
+                ["04","예식 안내","날짜·장소·준비 현황",6],["05","미리 보는 손자·손녀","누구를 더 닮았을까?",7],["06","커플 퀴즈","누가 더 잘 알까",8]];
+slides.push(`<section class="slide">
+  <div class="eyebrow">Agenda</div><h2 class="title">오늘의 순서</h2><div class="hr"></div>
+  <div class="agenda">${agenda.map(a=>`<div class="item" data-go="${a[3]}"><div class="no">${a[0]}</div><div class="nm">${a[1]}</div><div class="ds">${a[2]}</div></div>`).join("")}</div>
+</section>`);
+
+function profile(p, cls, label){
+  return `<section class="slide ${cls}">
+  <div class="profile">
+    <div class="photo" data-photo="${cls==="groom"?"g":"b"}"><div class="ph"><div class="emoji">${p.emoji}</div>클릭해서 사진 넣기</div><div class="badge">${label}</div></div>
+    <div>
+      <div class="eyebrow">${label} 소개</div>
+      <div class="pname">${p.name}<small>${p.en}</small></div>
+      <div class="facts">
+        <div class="fact"><b>생년</b><span>${p.born}</span></div><div class="fact"><b>고향</b><span>${p.home}</span></div>
+        <div class="fact"><b>직업</b><span>${p.job}</span></div><div class="fact"><b>MBTI</b><span>${p.mbti}</span></div>
+      </div>
+      <div style="margin-bottom:16px">${p.tags.map(t=>`<span class="chip">#${t}</span>`).join("")}</div>
+      <ul class="timeline">${p.history.map(h=>`<li><em>${h[0]}</em>${h[1]}</li>`).join("")}</ul>
+      <div class="quote">“${p.quote}”</div>
+    </div>
+  </div></section>`;
+}
+slides.push(profile(G,"groom","신랑"));
+slides.push(profile(B,"bride","신부"));
+
+slides.push(`<section class="slide">
+  <div class="eyebrow">Our Story</div><h2 class="title">우리의 이야기</h2><div class="hr"></div>
+  <div class="story">${DATA.story.map(s=>`<div class="step"><div class="dot">${s.emoji}</div><div class="d">${s.date}</div><div class="t">${s.title}</div><div class="x">${s.desc}</div></div>`).join("")}</div>
+</section>`);
+
+const fam = (list)=>list.map(m=>`<div class="member"><span class="rel">${m[0]}</span><span class="nm">${m[1]}</span><span class="ds">${m[2]}</span></div>`).join("");
+slides.push(`<section class="slide">
+  <div class="eyebrow">Family</div><h2 class="title">새로 생기는 가족들</h2><div class="hr"></div>
+  <div class="families">
+    <div class="fam g"><h3>신랑 ${G.name}네</h3>${fam(DATA.family.groom)}</div>
+    <div class="fam b"><h3>신부 ${B.name}네</h3>${fam(DATA.family.bride)}</div>
+  </div></section>`);
+
+slides.push(`<section class="slide">
+  <div class="eyebrow">Wedding Day</div><h2 class="title">예식 안내</h2><div class="hr"></div>
+  <div class="wedding">
+    <div class="card">
+      <div class="bigdate">${W.dateText}</div><div class="sub" style="font-size:20px;margin-top:4px">${W.timeText}</div>
+      <div class="row"><b>장소</b><span>${W.venue}</span></div>
+      <div class="row"><b>주소</b><span>${W.address}</span></div>
+      <div class="row"><b>교통</b><span>${W.transport}</span></div>
+      <div class="row"><b>주차</b><span>${W.parking}</span></div>
+      <div class="dday" id="dday"></div>
+    </div>
+    <div class="card">
+      <div class="serif" style="font-size:22px;font-weight:700;margin-bottom:10px">결혼 준비 현황</div>
+      <ul class="plan">${W.plan.map(p=>`<li class="${p[2]?"done":""}"><span class="ck">${p[2]?"✓":""}</span><span class="tx">${p[0]}</span><span class="when">${p[1]}</span></li>`).join("")}</ul>
+    </div>
+  </div></section>`);
+
+/* 미리 보는 손자 / 손녀 */
+function babySlide(){
+  const cards = ["boy","girl"].map(kind=>DATA.babies[kind].map((c,i)=>`
+    <div class="bcard ${kind}" data-kind="${kind}" data-i="${i}">
+      <div class="face"><span class="ribbon">${kind==="boy"?"손자 👦":"손녀 👧"}</span><span class="done">공개 완료 ✓</span><span class="q">?</span>
+        <button class="set" data-setbaby="${kind}:${i}" title="이 카드의 사진 고르기">📷</button></div>
+      <div class="info">
+        <div class="ratio"><span class="d">아빠 ${c.dad}</span>:<span class="m">엄마 ${100-c.dad}</span></div>
+        <div class="bar"><i style="width:${c.dad}%"></i></div>
+      </div>
+    </div>`).join("")).join("");
+  return `<section class="slide baby">
+    <div class="eyebrow">Coming Soon…</div>
+    <div class="ttl">미리 보는 <span class="bl">손자</span> · <span class="pk">손녀</span> 👶<small>(조카)</small></div>
+    <div class="sub">아빠를 닮을까, 엄마를 닮을까? 카드를 골라 주세요!</div>
+    <div class="bb-row">
+      <div class="parentpic g" data-parent="g"><div class="pic">${G.emoji}</div><div class="nm">아빠 ${G.name}</div></div>
+      <div class="cards">${cards}</div>
+      <div class="parentpic b" data-parent="b"><div class="pic">${B.emoji}</div><div class="nm">엄마 ${B.name}</div></div>
+    </div>
+    <div class="bb-foot">카드를 누르면 두구두구… 🥁 &nbsp;·&nbsp; 결과 화면은 클릭 또는 Esc로 닫기</div>
+  </section>`;
+}
+slides.push(babySlide());
+
+slides.push(`<section class="slide">
+  <div class="eyebrow">Ice Breaking</div><h2 class="title">커플 퀴즈 — 맞혀 보세요!</h2><div class="hr"></div>
+  <div class="quiz">${DATA.quiz.map((q,i)=>`<div class="qz"><div class="qq"><b>Q${i+1}.</b>${q.q}</div><div class="aa">→ ${q.a}</div><div class="hint">카드를 눌러 정답 확인</div></div>`).join("")}</div>
+</section>`);
+
+slides.push(`<section class="slide closing">
+  <div class="eyebrow">Thank you</div>
+  <div class="big">${DATA.closing.line1}<br><span style="color:var(--rose)">${DATA.closing.line2}</span></div>
+  <div class="toast"><div class="l">${DATA.closing.toastLead}</div><div class="t">${DATA.closing.toast}</div></div>
+  <div class="sub" style="margin-top:30px">${G.name} · ${B.name} 올림</div>
+</section>`);
+
+const overlayHTML = `<div class="reveal" id="reveal">
+  <div class="spot"></div><div class="flash" id="flash"></div>
+  <button class="close" id="rvClose">닫기 ✕</button>
+  <div class="drum"><div class="sticks">🥁</div><div class="txt" id="drumTxt"></div><div class="lbl" id="drumLbl"></div></div>
+  <div class="result">
+    <div class="mini g" id="rvG"><div class="pic">${G.emoji}</div><b id="rvGp"></b><span>아빠 ${G.name}</span></div>
+    <div class="main"><div class="kid" id="rvKid"><div class="em" id="rvEm">👶</div><div>사진 준비 중</div></div><div class="cap" id="rvCap"></div></div>
+    <div class="mini b" id="rvB"><div class="pic">${B.emoji}</div><b id="rvBp"></b><span>엄마 ${B.name}</span></div>
+  </div>
+</div>`;
+
+/* ---------- deck engine ---------- */
+const stage = document.getElementById("stage");
+stage.innerHTML = slides.join("") + overlayHTML;
+const els = [...stage.querySelectorAll(".slide")];
+const reveal = document.getElementById("reveal");
+let cur = 0;
+function show(i){
+  cur = Math.max(0, Math.min(els.length-1, i));
+  els.forEach((s,k)=>s.classList.toggle("active", k===cur));
+  document.getElementById("count").textContent = `${cur+1} / ${els.length}`;
+  document.getElementById("progress").style.width = `${(cur+1)/els.length*100}%`;
+  try{ history.replaceState(null,"","#"+(cur+1)); }catch(e){}
+}
+function fit(){ stage.style.transform = `scale(${Math.min(innerWidth/1280, innerHeight/720)})`; }
+addEventListener("resize", fit); fit();
+document.getElementById("prev").onclick = ()=>show(cur-1);
+document.getElementById("next").onclick = ()=>show(cur+1);
+document.getElementById("fs").onclick = toggleFs;
+function toggleFs(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+addEventListener("keydown", e=>{
+  if (reveal.classList.contains("on")) { if (["Escape","Enter"," "].includes(e.key) && reveal.classList.contains("shown")) { e.preventDefault(); closeReveal(); } return; }
+  if (e.target.tagName === "INPUT") return;
+  if (["ArrowRight","PageDown"," ","Enter"].includes(e.key)) { e.preventDefault(); show(cur+1); }
+  if (["ArrowLeft","PageUp","Backspace"].includes(e.key)) { e.preventDefault(); show(cur-1); }
+  if (e.key==="Home") show(0); if (e.key==="End") show(els.length-1);
+  if (e.key==="f"||e.key==="F") toggleFs();
+});
+let idleT; addEventListener("mousemove", ()=>{ document.body.classList.remove("idle"); clearTimeout(idleT); idleT=setTimeout(()=>document.body.classList.add("idle"),2500); });
+show(Math.max(0, (parseInt(location.hash.slice(1))||1)-1));
+
+/* D-day */
+(function(){
+  const t = new Date(W.datetime), days = Math.ceil((t - new Date())/86400000), weeks = Math.floor(days/7);
+  document.getElementById("dday").innerHTML =
+    `<div><strong>D-${days>0?days:"Day"}</strong><span>예식까지</span></div><div><strong>${weeks>0?weeks:0}</strong><span>주 남음</span></div><div><strong>${t.getMonth()+1}월</strong><span>${["일","월","화","수","목","금","토"][t.getDay()]}요일</span></div>`;
+})();
+
+/* ---------- 사진 관리 ---------- */
+const photos = { g:null, b:null, boy:[], girl:[] };
+function setParent(who, url){
+  photos[who] = url;
+  stage.querySelectorAll(`[data-photo="${who}"]`).forEach(el=>{ el.style.backgroundImage=`url("${url}")`; el.classList.add("has"); });
+  stage.querySelectorAll(`[data-parent="${who}"]`).forEach(el=>{ el.querySelector(".pic").style.backgroundImage=`url("${url}")`; el.classList.add("has"); });
+  const m = document.getElementById(who==="g"?"rvG":"rvB"); m.querySelector(".pic").style.backgroundImage=`url("${url}")`; m.classList.add("has");
+}
+function setBaby(kind, i, url){
+  photos[kind][i] = url;
+  const card = stage.querySelector(`.bcard[data-kind="${kind}"][data-i="${i}"]`);
+  if (card.classList.contains("revealed")) card.querySelector(".face").style.backgroundImage = `url("${url}")`;
+}
+function tryLoad(src, ok){ if(!src) return; const im = new Image(); im.onload = ()=>ok(src); im.src = src; }
+tryLoad(G.photo, u=>setParent("g",u)); tryLoad(B.photo, u=>setParent("b",u));
+["boy","girl"].forEach(k=>DATA.babies[k].forEach((c,i)=>tryLoad(c.img, u=>setBaby(k,i,u))));
+
+const fileInput = document.getElementById("fileInput");
+let uploadTarget = null;
+fileInput.onchange = ()=>{
+  const f = fileInput.files[0]; if (!f || !uploadTarget) return;
+  const url = URL.createObjectURL(f);
+  if (uploadTarget.parent) setParent(uploadTarget.parent, url); else setBaby(uploadTarget.kind, uploadTarget.i, url);
+  fileInput.value = "";
+};
+
+/* ---------- 효과음 (WebAudio로 직접 생성, 외부 파일 없음) ---------- */
+let soundOn = true, AC = null;
+document.getElementById("snd").onclick = (e)=>{ soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "🔊" : "🔇"; };
+function ac(){ if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)(); if (AC.state==="suspended") AC.resume(); return AC; }
+function noiseBuf(a, sec){ const b = a.createBuffer(1, a.sampleRate*sec, a.sampleRate), d = b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b; }
+function hit(a, t, vol, dur, freq){
+  const s = a.createBufferSource(); s.buffer = noiseBuf(a, dur);
+  const f = a.createBiquadFilter(); f.type="bandpass"; f.frequency.value=freq; f.Q.value=.8;
+  const g = a.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  s.connect(f).connect(g).connect(a.destination); s.start(t); s.stop(t+dur);
+  const o = a.createOscillator(), og = a.createGain(); o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(70,t+dur);
+  og.gain.setValueAtTime(vol*.6,t); og.gain.exponentialRampToValueAtTime(.001,t+dur); o.connect(og).connect(a.destination); o.start(t); o.stop(t+dur);
+}
+function drumroll(sec){
+  if(!soundOn) return; const a = ac(); let t = a.currentTime + .05; const end = t + sec;
+  while (t < end){ const p = 1 - (end - t)/sec; hit(a, t, .25 + p*.35, .09, 900 + p*600); t += .11 - p*.07; }
+}
+function tada(){
+  if(!soundOn) return; const a = ac(), t = a.currentTime;
+  hit(a, t, .9, .5, 2500); // 심벌
+  [523.25,659.25,783.99,1046.5].forEach((f,i)=>{ const o=a.createOscillator(), g=a.createGain(); o.type="triangle"; o.frequency.value=f;
+    g.gain.setValueAtTime(0,t+i*.07); g.gain.linearRampToValueAtTime(.18,t+i*.07+.02); g.gain.exponentialRampToValueAtTime(.001,t+i*.07+.9);
+    o.connect(g).connect(a.destination); o.start(t+i*.07); o.stop(t+i*.07+1); });
+  const o=a.createOscillator(), g=a.createGain(); o.type="sine"; o.frequency.setValueAtTime(300,t); o.frequency.exponentialRampToValueAtTime(1400,t+.15); // 뿅
+  g.gain.setValueAtTime(.25,t); g.gain.exponentialRampToValueAtTime(.001,t+.25); o.connect(g).connect(a.destination); o.start(t); o.stop(t+.3);
+}
+
+/* ---------- 두구두구 → 뿅! ---------- */
+let busy = false, revealTimer = null, activeCard = null;
+function openReveal(card){
+  if (busy) return; busy = true; activeCard = card;
+  const kind = card.dataset.kind, i = +card.dataset.i, c = DATA.babies[kind][i], word = kind==="boy" ? "손자" : "손녀";
+  reveal.className = "reveal on";
+  reveal.style.setProperty("--kc", kind==="boy" ? "#bcd3ef" : "#f3c2cb");
+  document.getElementById("drumTxt").innerHTML = [..."두구두구두구"].map((ch,k)=>`<span style="animation-delay:${k*.08}s">${ch}</span>`).join("");
+  document.getElementById("drumLbl").textContent = `아빠 ${c.dad} : 엄마 ${100-c.dad} 의 ${word}는…?`;
+  drumroll(DATA.drumSeconds);
+  revealTimer = setTimeout(()=>{
+    const kid = document.getElementById("rvKid"), url = photos[kind][i];
+    kid.style.backgroundImage = url ? `url("${url}")` : "none"; kid.classList.toggle("has", !!url);
+    document.getElementById("rvEm").textContent = kind==="boy" ? "👶🏻" : "👶🏻";
+    kid.style.animation = "none"; kid.offsetHeight; kid.style.animation = "";
+    document.getElementById("rvGp").textContent = c.dad + "%";
+    document.getElementById("rvBp").textContent = (100-c.dad) + "%";
+    document.getElementById("rvCap").innerHTML = `짜잔! 미래의 ${word} ${kind==="boy"?"👦":"👧"}<small>아빠 ${c.dad}% · 엄마 ${100-c.dad}% 닮은 버전</small>`;
+    reveal.classList.add("shown");
+    const fl = document.getElementById("flash"); fl.classList.remove("go"); fl.offsetHeight; fl.classList.add("go");
+    tada(); confetti(kind);
+    card.classList.add("revealed"); if (url) card.querySelector(".face").style.backgroundImage = `url("${url}")`;
+    busy = false;
+  }, DATA.drumSeconds*1000);
+}
+function closeReveal(){ clearTimeout(revealTimer); busy = false; reveal.className = "reveal"; reveal.querySelectorAll(".confetti").forEach(c=>c.remove()); }
+function confetti(kind){
+  const cols = kind==="boy" ? ["#5b8fd6","#9cc0ec","#ffd36e","#ffffff","#7fd3c4"] : ["#e0708a","#f5a3b5","#ffd36e","#ffffff","#c9a0f0"];
+  for (let n=0;n<90;n++){
+    const s = document.createElement("i"); s.className="confetti";
+    s.style.left = Math.random()*100+"%"; s.style.background = cols[n%cols.length];
+    s.style.animationDuration = (2.2+Math.random()*2)+"s"; s.style.animationDelay = (Math.random()*.6)+"s";
+    s.style.transform = `rotate(${Math.random()*360}deg)`; if (n%3===0) s.style.borderRadius="50%";
+    reveal.appendChild(s);
+  }
+}
+document.getElementById("rvClose").onclick = (e)=>{ e.stopPropagation(); closeReveal(); };
+reveal.addEventListener("click", ()=>{ if (reveal.classList.contains("shown")) closeReveal(); });
+
+/* ---------- 클릭 처리 ---------- */
+stage.addEventListener("click", e=>{
+  if (e.target.closest("#reveal")) return;
+  const set = e.target.closest("[data-setbaby]");
+  if (set){ const [k,i] = set.dataset.setbaby.split(":"); uploadTarget = {kind:k, i:+i}; return fileInput.click(); }
+  const ph = e.target.closest("[data-photo],[data-parent]");
+  if (ph){ uploadTarget = {parent: ph.dataset.photo || ph.dataset.parent}; return fileInput.click(); }
+  const card = e.target.closest(".bcard"); if (card) return openReveal(card);
+  const go = e.target.closest("[data-go]"); if (go) return show(+go.dataset.go);
+  const q = e.target.closest(".qz"); if (q) return q.classList.toggle("open");
+  if (e.target.closest("button,input,label")) return;
+  const r = stage.getBoundingClientRect();
+  (e.clientX - r.left < r.width*0.3) ? show(cur-1) : show(cur+1);
+});
+</script>
+</body>
+</html>

@@ -563,13 +563,13 @@ const sendRsvp=async d=>{
 };
 const showDone=d=>{const r=$('result');r.hidden=false;r.classList.add('ok');
   r.textContent=d.go==='참석'?`✓ ${d.name} 체크인 완료!\n참석 · ${d.pax===4?'4명 이상':d.pax+'명'} · ${d.meal}\n바꾸려면 다시 선택하고 눌러 주세요`:`✓ ${d.name} 회신 완료\n이번엔 다음 비행으로… 마음만 감사히 받을게요 💛`};
-try{const prev=JSON.parse(localStorage.getItem('ys-rsvp-mine'));if(prev){
+try{const prev=JSON.parse(localStorage.getItem('ys-rsvp-mine'));if(prev&&(prev.to||'')===(TO||'')){
   if(prev.name)$('rname').value=prev.name;
   document.querySelector(`[name=go][value="${prev.go}"]`).checked=true;if(prev.pax)$('pax').value=String(prev.pax);
   if(prev.meal)document.querySelector(`[name=meal][value="${prev.meal}"]`).checked=true;sync();showDone(prev);$('sendRsvp').textContent='회신 수정하기'}}catch(e){}
 $('sendRsvp').onclick=async()=>{
   const b=$('sendRsvp'),d=form();b.disabled=true;b.textContent='보내는 중…';
-  try{await sendRsvp(d);try{localStorage.setItem('ys-rsvp-mine',JSON.stringify(d))}catch(e){}showDone(d);b.textContent='회신 수정하기';toast('체크인이 완료됐어요')}
+  try{await sendRsvp(d);try{localStorage.setItem('ys-rsvp-mine',JSON.stringify({...d,to:TO||''}))}catch(e){}showDone(d);b.textContent='회신 수정하기';toast('체크인이 완료됐어요')}
   catch(e){b.textContent='체크인 완료하기 ✈️';toast('전송에 실패했어요. 잠시 후 다시 눌러 주세요')}
   b.disabled=false;
 };
@@ -674,7 +674,8 @@ function drawComments(){
 }
 $('cmtMore').onclick=()=>{showAll=true;drawComments()};
 $('cmtName').value=(window.TO||'').trim()||'소중한 하객님';
-try{const n=localStorage.getItem('ys-cmt-name');if(n)$('cmtName').value=n}catch(e){}
+const CMT_KEY='ys-cmt-name:'+((window.TO||'').trim()||'-');   // 링크 이름별로 따로 기억해요
+try{const n=localStorage.getItem(CMT_KEY);if(n)$('cmtName').value=n}catch(e){}
 const cvalid=()=>{const n=[...$('cmtMsg').value.trim()].length;$('cmtSend').disabled=!n||n>CMT_MAX;$('cmtCount').textContent=n?`${n}/${CMT_MAX}`:''};
 $('cmtMsg').addEventListener('input',cvalid);cvalid();
 $('cmtForm').addEventListener('submit',async e=>{
@@ -682,7 +683,7 @@ $('cmtForm').addEventListener('submit',async e=>{
   const name=[...$('cmtName').value.trim()].slice(0,20).join('')||(window.TO||'').trim()||'소중한 하객님';
   const msg=[...$('cmtMsg').value.trim()].slice(0,CMT_MAX).join('');
   $('cmtSend').disabled=true;$('cmtSend').textContent='…';
-  try{comments=await cstore.add({p:GALLERY[cur].id,name,msg});$('cmtMsg').value='';try{localStorage.setItem('ys-cmt-name',name)}catch(x){}showAll=true;drawComments();
+  try{comments=await cstore.add({p:GALLERY[cur].id,name,msg});$('cmtMsg').value='';try{localStorage.setItem(CMT_KEY,name)}catch(x){}showAll=true;drawComments();
     const ul=$('cmtList');if(ul.lastElementChild)ul.lastElementChild.scrollIntoView({block:'nearest'})}
   catch(x){toast('댓글 등록에 실패했어요. 잠시 후 다시 시도해 주세요')}
   $('cmtSend').textContent='게시';cvalid();
